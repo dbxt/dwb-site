@@ -10,7 +10,8 @@ const META = {
   '/lab/': ['monthly', '0.6'], '/lab/service-host-migration/': ['monthly', '0.5'], '/lab/proxmox/': ['monthly', '0.5'],
   '/lab/proxmox/opnsense/': ['monthly', '0.4'], '/lab/proxmox/docker-host/': ['monthly', '0.4'],
   '/lab/proxmox/home-assistant/': ['monthly', '0.4'], '/experience/content-delivery-service/': ['monthly', '0.6'],
-  '/ideas/': ['weekly', '0.7'], '/ideas/innovation-sprint/': ['monthly', '0.6'],
+  '/ideas/': ['weekly', '0.7'], '/ideas/ai-agents-team-of-juniors/': ['monthly', '0.7'],
+  '/ideas/innovation-sprint/': ['monthly', '0.6'],
   '/ideas/ai-and-engineering-leadership/': ['monthly', '0.6'], '/ideas/ai-trust-bottleneck/': ['monthly', '0.6'],
   '/ideas/what-keeps-engineers/': ['monthly', '0.6'], '/fun/': ['weekly', '0.5'], '/fun/the-kindness-claus/': ['yearly', '0.4'],
 };

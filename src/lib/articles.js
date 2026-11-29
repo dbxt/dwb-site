@@ -56,6 +56,14 @@ export const articles = {
     "published": "2026-09-21",
     "modified": "2026-11-12"
   },
+  "/ideas/ai-agents-team-of-juniors/": {
+    "type": "Article",
+    "headline": "AI agents behave like new hires. Manage them accordingly.",
+    "description": "AI agents behave exactly like new hires: they need a written role, a clear handoff, and a quality gate. Skip any of those and you get plausible work that isn't quite right.",
+    "image": "/assets/og/og-ai-leadership.jpg",
+    "published": "2026-11-28",
+    "modified": "2026-11-28"
+  },
   "/ideas/ai-and-engineering-leadership/": {
     "type": "Article",
     "headline": "AI doesn't replace engineering management. It changes what managers manage.",
