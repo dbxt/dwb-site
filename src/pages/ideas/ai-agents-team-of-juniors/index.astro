@@ -1,0 +1,91 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import '../../../styles/projects.css';
+import '../../../styles/essay.css';
+import { crumbs, article } from '../../../lib/schema.js';
+
+const schema = [
+  crumbs([["Home", "/"], ["Ideas", "/ideas/"], ["AI agents as a team of juniors", "/ideas/ai-agents-team-of-juniors/"]]),
+  article("/ideas/ai-agents-team-of-juniors/"),
+];
+---
+<Base
+  schema={schema}
+  title="How I manage AI agents like a team of juniors | Ideas | David Wayne Baxter"
+  description="AI agents behave exactly like new hires: they need a written role, a clear handoff, and a quality gate. Skip any of those and you get plausible work that isn't quite right."
+  canonical="/ideas/ai-agents-team-of-juniors/"
+  ogType="article"
+  ogImage="/assets/og/og-ai-leadership.jpg"
+  ogImageAlt="Close-up of a dark circuit board with a large chip and labeled components"
+  navCurrent="/ideas/"
+  navKind="true"
+>
+<main id="main">
+    <div class="wrap">
+
+      <div class="article-head">
+        <Crumbs items={[{"label": "Ideas", "href": "/ideas/"}, {"label": "AI agents as a team of juniors"}]} />
+        <h1>AI agents behave like new hires. Manage them accordingly.</h1>
+        <p class="lede">Every agent I have shipped taught the same lesson: a vague role produces vague work, and a missing quality gate ships vague work to production.</p>
+        <p class="byline">By David Wayne Baxter · <time datetime="2026-11-28">November 28, 2026</time> · 4 min read</p>
+      </div>
+
+    <article class="essay">
+      <p>When I hire a junior engineer, the first few weeks follow a pattern. I write down what the role requires. I explain what a good result looks like. I check the first few pieces of work carefully before I extend any trust. If I skip the written role, the engineer does something plausible that is not what I needed. If I skip the quality gate, bad work ships and I find out later.</p>
+      <p>Running a system of AI agents for the first time, I expected the hard part to be the model. It was not. The hard part was the same as it always is: clarity of role, standards of output, and knowing where to keep a person in the loop.</p>
+
+      <h2 id="the-pattern">The pattern that shows up every time.</h2>
+      <p>Across the systems I have built with AI agents, the failure mode is consistent. An agent with a vague job description behaves like a person with a vague job description: it does something plausible that is not quite what you needed. The engineering problem looks like a model problem, but it is a management problem. Write the role down and the behavior improves before you touch any configuration.</p>
+
+      <blockquote class="pull"><p>An agent with a vague job description behaves like a person with a vague job description.</p></blockquote>
+
+      <p>The same is true of the standard. One agent in a print-on-demand shop I built sets the brand standard that every downstream stage is measured against. Without it, each stage makes its own judgment about what good looks like. Output drifts. The fix is not rewriting the downstream agents. It is writing the standard once, clearly, so every agent in the chain is measuring against the same thing.</p>
+
+      <h2 id="onboarding">Onboarding an agent like a new hire.</h2>
+      <p>The practical workflow I use now is close to onboarding a junior engineer.</p>
+
+      <div class="habit">
+        <h3>Write the role down.</h3>
+        <p>Every agent gets a written role before it touches any work: what it receives, what it must return, and what a correct result looks like. This is not elaborate prompt engineering. It is the same thing a good manager does on day one with a new hire. The written role is what makes handoffs reliable.</p>
+      </div>
+      <div class="habit">
+        <h3>Set the standard once.</h3>
+        <p>One agent or one document holds the quality standard for the system. Downstream agents measure against it. When the standard drifts, you update it in one place. When you have multiple agents each deciding for themselves what good looks like, you have multiple agents in disagreement and no clear way to resolve it.</p>
+      </div>
+      <div class="habit">
+        <h3>Build the quality gate before you scale.</h3>
+        <p>The most expensive mistake in an agentic system is building the pipeline before the review step. It is the same mistake as shipping features before you have a way to test them. Work a reviewer would catch accumulates quickly when agents run on a cadence. Build Storybook before you scale the AI output, build the review queue before you scale the agent. The gate is not overhead. It is what makes scale safe.</p>
+      </div>
+      <div class="habit">
+        <h3>Keep a person at the decision points.</h3>
+        <p>In every system I run, the agent does the work and a person keeps the decisions. A pull request sits in a review queue. A product listing sits in an approval queue. The agent produces a result and a human says yes or no. Some will argue this slows the system down. My position is that it is the only reason the system is safe to run at speed. Remove the human from the decision points and you are optimizing for throughput at the expense of correctness, and correctness is not something you can refactor into a production system after the fact.</p>
+      </div>
+
+      <h2 id="the-trust-ramp">The trust ramp is the same as with people.</h2>
+      <p>With a new hire, I check the first few pieces of work carefully. Over time, as the person demonstrates they understand the standard, I check less often. I extend trust incrementally based on evidence, not on optimism.</p>
+      <p>An agentic system works the same way. The first run of a new agent gets reviewed closely. When the output is consistently within the standard, the review step changes: I am spot-checking for drift rather than auditing every result. The process does not change because the agent has feelings about being checked. It changes because the evidence supports it.</p>
+      <p>The mistake is extending trust before the evidence is there. It is the same mistake that produces bad hires: a compelling presentation in the interview, a decision to skip the reference calls, a problem three months in that a conversation would have surfaced.</p>
+
+      <blockquote class="pull"><p>A brutal quality gate is not a sign of distrust. It is how trust gets built.</p></blockquote>
+
+      <h2 id="what-changes">What actually changes when you think this way.</h2>
+      <p>Treating an agent like a junior hire changes what you spend time on. You spend less time debugging model behavior and more time writing role descriptions. You spend less time wondering why the pipeline produces inconsistent results and more time maintaining the standard document. The system becomes manageable because it is managed, not because the technology got better.</p>
+      <p>Engineering managers already know how to do this work. They do it with people. The techniques transfer directly. What does not transfer is the assumption that a capable model does not need onboarding, standards, or oversight. It does. The same reasons a capable engineer still needs those things apply here.</p>
+
+      <div class="ask">
+        <p class="mono">Over to you</p>
+        <ul class="plain">
+          <li>Where have you found agents behaving unexpectedly because the role was not written clearly enough?</li>
+          <li>What does your quality gate look like, and at what point did you decide to build it?</li>
+        </ul>
+        <div class="actions flush">
+          <a class="button" href="https://www.linkedin.com/in/davidwbaxter/" rel="me noopener" target="_blank">Continue the conversation on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+
+    </article>
+
+    </div>
+  </main>
+</Base>
