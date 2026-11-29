@@ -10,7 +10,7 @@ import pathlib, re, sys
 from urllib.parse import urlparse, unquote
 
 DIST = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'dist').resolve()
-RETIRED = ('stats.davidwaynebaxter.net', 'matomo.davidwaynebaxter.net')
+RETIRED = ('stats.davidwaynebaxter.net',)
 errors = []
 
 redirects = set()
