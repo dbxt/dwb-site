@@ -1,157 +1,72 @@
 ---
 import Base from '../../layouts/Base.astro';
-import '../../styles/casestudy.css';
-import '../../styles/projects.css';
-import { crumbs, article } from '../../lib/schema.js';
+import { crumbs } from '../../lib/schema.js';
 
-const schema = [
-  crumbs([["Home", "/"], ["AI Work", "/ai/"]]),
+const schema = [crumbs([['Home', '/'], ['Work', '/ai/']])];
+
+type Item = { meta: string; href: string; title: string; text: string; img?: string; alt?: string; w?: number; h?: number };
+const shot = (name: string) => `/assets/${name}-480.webp 480w, /assets/${name}-720.webp 720w`;
+
+const atWork: Item[] = [
+  { meta: 'Case study · Platform · Team of eight', href: '/experience/content-delivery-service/', title: 'Content delivery: from 30–60 seconds to 30–60 milliseconds', text: 'Replacing the service that carried most client traffic, one endpoint at a time, with no single high-risk cutover.' },
+  { meta: 'Case study · Agents · Live demo', href: '/ai/bug-manager/', title: 'Agentic bug management', text: 'Agents scan a dozen-plus repositories and file a ranked list with a proposed fix for each. A team burns it down one sprint a quarter.', img: 'bug-manager-find-light', alt: 'Bug Manager: summary cards and a ranked table of findings with their pull requests.', w: 1440, h: 900 },
+  { meta: 'Case study · Management tooling · Live demo', href: '/ai/em-dashboard/', title: 'Sprint Ledger', text: 'Three questions before a sprint slips: who’s overloaded, who’s stuck, whose work is waiting on review. It doesn’t rank people and it doesn’t decide anything.', img: 'em-dashboard-board-light', alt: 'Sprint Ledger: a team-health strip, a burndown chart and one lane per person.', w: 1440, h: 1552 },
 ];
+
+const ownTime: Item[] = [
+  { meta: 'Product · Live · Agents in production · Screenshot Nov 2026', href: '/ai/techdrift/', title: 'TechDrift', text: 'Surfaces trending and rising tech topics with the evidence behind them. One engine runs three brands, and a self-hosted model, Laya, does bounded advisory work that never decides what a user sees. Members follow topics and get a daily brief.', img: 'ai-techdrift-board', alt: 'TechDrift in November 2026: saved and trending topics, each with a trend arrow and article count.', w: 1280, h: 577 },
+  { meta: 'Workflow · Agents', href: '/ai/drop-shipping-automation/', title: 'My first AI business', text: 'A print-on-demand shop where each agent has one job and a person approves what goes live.', img: 'ai-dsa-workflow', alt: 'The workflow board: seven lanes, each owned by one agent, beside the queues where work waits.', w: 1088, h: 1196 },
+  { meta: 'Homelab · Dashboard', href: '/ai/homepage/', title: 'Homepage dashboard', text: 'The front door to the lab, configured with AI: live numbers for the hypervisor, containers, firewall and backups.', img: 'ai-homepage-cards', alt: 'The lab dashboard: groups of cards with live numbers for the lab’s services.', w: 1260, h: 664 },
+  { meta: 'Homelab · Log', href: '/lab/', title: 'The lab', text: 'A hypervisor, a firewall, a service host, and backups tested with restore drills instead of assumed from green job output.' },
+];
+const groups: [string, string, Item[]][] = [['at-work', 'At work', atWork], ['own-time', 'On my own time', ownTime]];
 ---
 <Base
   schema={schema}
-  title="AI Work | David Wayne Baxter"
-  description="AI projects by David Wayne Baxter, starting with Sprint Ledger, an engineering-manager dashboard built with Claude, each with a write-up of how AI was used."
+  title="Work | David Wayne Baxter"
+  description="Things David Wayne Baxter built, at work and on his own time: a 1,000× faster content platform, agentic bug management, Sprint Ledger, TechDrift and a homelab."
   canonical="/ai/"
-  ogDescription="Projects where AI tools were applied, with write-ups of what was built, how it works, and how AI was used."
+  ogDescription="Things I built, at work and on my own time, with write-ups of the decisions, who still decides, and what broke."
   ogImage="/assets/og/og-ai.jpg"
-  ogImageAlt="Applying AI to engineering leadership, by David Wayne Baxter"
+  ogImageAlt="Work by David Wayne Baxter"
   navCurrent="/ai/"
-  navKind="page"
 >
 <main id="main">
-    <div class="wrap">
-
-      <div class="page-head">
-        <p class="mono">AI work</p>
-        <h1>Applying AI to engineering leadership.</h1>
-        <p class="lede">This section collects the projects where I have used AI tools. Each one has a write-up of what was built, how it works, and how AI was used along the way.</p>
-        <p class="lede muted">The thread that connects them is in <a class="textlink" href="/ideas/ai-and-engineering-leadership/">AI and engineering leadership&nbsp;→</a></p>
-      </div>
-
-      <section class="row first" aria-labelledby="projects-h">
-        <div class="label">Projects</div>
-        <div class="body wide">
-          <h2 id="projects-h">Selected projects.</h2>
-
-          <article class="project">
-            <div>
-              <p class="mono meta">Featured · Case study · Live in production · Bounded LLM service</p>
-              <h3><a href="/ai/techdrift/">TechDrift</a></h3>
-              <p>One engine running three evidence-first signal products: TechDrift, GamingDrift, and SportsDrift. Each is white-labeled with its own source catalog, database, and identity. A self-hosted LLM, Laya, handles only bounded advisory work (topic clustering, keyword dedup, per-user analysis) and never gates what a user sees. A full admin surface covers sources, users, notifications, and ingestion health. Android and iOS apps are coming soon.</p>
-              <p class="mono meta">Node.js · Postgres · Self-hosted LLM · White-labeling · Kotlin Multiplatform</p>
-              <div class="actions">
-                <a class="textlink" href="/ai/techdrift/">Read the case study&nbsp;→</a>
-                <a class="textlink" href="https://techdrift.app/" target="_blank" rel="noopener">Open TechDrift&nbsp;↗<span class="sr-only"> (opens in a new tab)</span></a>
-              </div>
-              <div style="margin-top:28px">
-                <p class="mono meta" style="margin-bottom:10px">Live signal · AI Agent is trending now on TechDrift</p>
-                <iframe
-                  src="https://techdrift.app/widget/signal/ai-agent"
-                  width="300"
-                  height="640"
-                  frameborder="0"
-                  scrolling="no"
-                  style="display:block;border-radius:16px;max-width:100%"
-                  title="AI Agent signal on TechDrift"
-                  loading="lazy">
-                </iframe>
-              </div>
-            </div>
-            <figure class="project-shot">
-              <a href="/ai/techdrift/" aria-label="Read the TechDrift case study"><img src="/assets/ai-techdrift-board.webp" srcset="/assets/ai-techdrift-board-480.webp 480w, /assets/ai-techdrift-board-720.webp 720w, /assets/ai-techdrift-board-1080.webp 1080w, /assets/ai-techdrift-board.webp 1280w" sizes="(min-width: 62rem) 21rem, 100vw" width="1280" height="577" loading="lazy" alt="The TechDrift signal board: saved and trending topics on the left, each with a trend arrow and article count." /></a>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div>
-              <p class="mono meta">Case study · Built with Claude · Working prototype</p>
-              <h3><a href="/ai/em-dashboard/">Sprint Ledger</a></h3>
-              <p>An engineering-manager dashboard that scores each direct report’s capacity, pace, and open pull requests as Red, Amber, or Green, and suggests a starting point for the next one on one. It runs on simulated data, and the write-up covers the scoring rules, the design decisions, and how AI was used to build it.</p>
-              <p class="mono meta">React · TypeScript · Vite · Vitest</p>
-              <div class="actions">
-                <a class="textlink" href="/ai/em-dashboard/">Read the case study&nbsp;→</a>
-                <a class="textlink" href="https://em-dashboard.projects.davidwaynebaxter.com/" target="_blank" rel="noopener">Open the live demo&nbsp;↗<span class="sr-only"> (opens in a new tab)</span></a>
-              </div>
-            </div>
-            <figure class="project-shot">
-              <a class="shot-light" href="/ai/em-dashboard/" aria-label="Read the Sprint Ledger case study"><img src="/assets/em-dashboard-board-light.webp" srcset="/assets/em-dashboard-board-light-480.webp 480w, /assets/em-dashboard-board-light-720.webp 720w, /assets/em-dashboard-board-light-1080.webp 1080w, /assets/em-dashboard-board-light.webp 1440w" sizes="(min-width: 62rem) 21rem, 100vw" width="1440" height="1552" loading="lazy" alt="The Sprint Ledger dashboard: a team-health strip, a progress bar, a burndown chart, and one lane per person." /></a>
-              <a class="shot-dark" href="/ai/em-dashboard/" aria-label="Read the Sprint Ledger case study"><img src="/assets/em-dashboard-board-dark.webp" srcset="/assets/em-dashboard-board-dark-480.webp 480w, /assets/em-dashboard-board-dark-720.webp 720w, /assets/em-dashboard-board-dark-1080.webp 1080w, /assets/em-dashboard-board-dark.webp 1440w" sizes="(min-width: 62rem) 21rem, 100vw" width="1440" height="1552" loading="lazy" alt="The Sprint Ledger dashboard in its dark theme: a team-health strip, a progress bar, a burndown chart, and one lane per person." /></a>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div>
-              <p class="mono meta">Case study · Live in production · Agents and workflow</p>
-              <h3><a href="/ai/drop-shipping-automation/">Drop Shipping Automation</a></h3>
-              <p>A print-on-demand shop run by nine AI agents, each with one job. A request moves through concept, design, copy, publishing, website sync, and promotion until the product is live for sale, with no manual hand-offs between tools. The write-up covers the agents, the workflow, and the controls that keep it dependable.</p>
-              <p class="mono meta">Agents · Workflow automation · Printify · Etsy</p>
-              <div class="actions">
-                <a class="textlink" href="/ai/drop-shipping-automation/">Read the case study&nbsp;→</a>
-                <a class="textlink" href="https://www.etsy.com/shop/VelvetStaticShop" target="_blank" rel="noopener">Visit the shop&nbsp;↗<span class="sr-only"> (opens in a new tab)</span></a>
-              </div>
-            </div>
-            <figure class="project-shot">
-              <a href="/ai/drop-shipping-automation/" aria-label="Read the Drop Shipping Automation case study"><img src="/assets/ai-dsa-workflow.webp" srcset="/assets/ai-dsa-workflow-480.webp 480w, /assets/ai-dsa-workflow-720.webp 720w, /assets/ai-dsa-workflow.webp 1088w" sizes="(min-width: 62rem) 21rem, 100vw" width="1088" height="1196" loading="lazy" alt="The workflow board of the agent-run shop: seven lanes, each owned by a named agent, beside the queues where work waits." /></a>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div>
-              <p class="mono meta">Case study · Live demo · Claude agents</p>
-              <h3><a href="/ai/bug-manager/">Agentic Bug Management</a></h3>
-              <p>Claude agents scan a dozen-plus repositories, from backend services to front-end clients, log what they find as ranked Jira tickets, and open a pull request with a proposed fix for each, giving a team one prioritized list to review and burn down each quarter. The first pass logged more than 150 bugs. A live demo app replays the workflow on simulated findings.</p>
-              <p class="mono meta">Agents · Claude · Jira · Code review</p>
-              <div class="actions">
-                <a class="textlink" href="/ai/bug-manager/">Read the case study&nbsp;→</a>
-                <a class="textlink" href="https://bug-manager.projects.davidwaynebaxter.com/" target="_blank" rel="noopener">Open the live demo&nbsp;↗<span class="sr-only"> (opens in a new tab)</span></a>
-              </div>
-            </div>
-            <figure class="project-shot">
-              <a class="shot-light" href="/ai/bug-manager/" aria-label="Read the Agentic Bug Management case study"><img src="/assets/bug-manager-find-light.webp" srcset="/assets/bug-manager-find-light-480.webp 480w, /assets/bug-manager-find-light-720.webp 720w, /assets/bug-manager-find-light-1080.webp 1080w, /assets/bug-manager-find-light.webp 1440w" sizes="(min-width: 62rem) 21rem, 100vw" width="1440" height="900" loading="lazy" alt="The Bug Manager app: summary cards, a repository list, and a ranked table of findings with their pull requests." /></a>
-              <a class="shot-dark" href="/ai/bug-manager/" aria-label="Read the Agentic Bug Management case study"><img src="/assets/bug-manager-find-dark.webp" srcset="/assets/bug-manager-find-dark-480.webp 480w, /assets/bug-manager-find-dark-720.webp 720w, /assets/bug-manager-find-dark-1080.webp 1080w, /assets/bug-manager-find-dark.webp 1440w" sizes="(min-width: 62rem) 21rem, 100vw" width="1440" height="900" loading="lazy" alt="The Bug Manager app in its dark theme: summary cards, a repository list, and a ranked table of findings with their pull requests." /></a>
-            </figure>
-          </article>
-
-          <article class="project">
-            <div>
-              <p class="mono meta">Case study · Private, shown in screenshots · AI-configured</p>
-              <h3><a href="/ai/homepage/">Homepage Dashboard</a></h3>
-              <p>A private dashboard for my lab, configured heavily with AI. Rich cards show live numbers from every service, bookmarks managed in Karakeep are synced to the bottom of the page, and a cron job keeps it current every 15 minutes. It sits behind a VPN, so the write-up uses edited screenshots.</p>
-              <p class="mono meta">Homepage · Karakeep · Cron · AI-configured</p>
-              <div class="actions">
-                <a class="textlink" href="/ai/homepage/">Read the case study&nbsp;→</a>
-              </div>
-            </div>
-            <figure class="project-shot">
-              <a href="/ai/homepage/" aria-label="Read the Homepage Dashboard case study"><img src="/assets/ai-homepage-cards.webp" srcset="/assets/ai-homepage-cards-480.webp 480w, /assets/ai-homepage-cards-720.webp 720w, /assets/ai-homepage-cards-1080.webp 1080w, /assets/ai-homepage-cards.webp 1260w" sizes="(min-width: 62rem) 21rem, 100vw" width="1260" height="664" loading="lazy" alt="The lab dashboard: groups of cards with live numbers for the hypervisor, containers, firewall, bookmarks, tasks, uptime, and DNS filtering." /></a>
-            </figure>
-          </article>
-
-        </div>
-      </section>
-
-      <section class="row" aria-labelledby="credentials">
-        <div class="label">AI credentials</div>
-        <div class="body">
-          <h2 id="credentials" class="tight">Training and skills.</h2>
-          <dl class="spec">
-            <div><dt>Certificate</dt><dd>Certificate of Completion: AI Fluency Framework &amp; Foundations</dd></div>
-            <div><dt>Listed skill</dt><dd>AI Fluency, one of the top skills on my LinkedIn profile</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="row" aria-labelledby="talk">
-        <div class="label">Get in touch</div>
-        <div class="body">
-          <h2 id="talk" class="tight">Want to talk about any of this?</h2>
-          <div class="actions flush">
-            <a class="button" href="https://www.linkedin.com/in/davidwbaxter/" rel="me noopener" target="_blank">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-          </div>
-        </div>
-      </section>
-
+  <div class="wrap">
+    <div class="page-head">
+      <p class="mono">Work</p>
+      <h1>Things I built, and what they got wrong first.</h1>
+      <p class="lede">Some of this ran inside an engineering org. Some of it runs in my house. Each write-up covers the decision, who still decides, and what broke. The thread that connects them is in <a class="textlink" href="/ideas/ai-and-engineering-leadership/">AI and engineering leadership&nbsp;→</a></p>
     </div>
-  </main>
+
+    {groups.map(([id, label, items], gi) => (
+      <section class={gi === 0 ? 'row first' : 'row'} aria-labelledby={id}>
+        <div class="label">{label}</div>
+        <div class="body wide">
+          <h2 id={id} class="sr-only">{label}</h2>
+          <ul class="rows">
+            {items.map((it) => (
+              <li class={it.img ? 'thumb' : undefined}>
+                <div><span class="meta">{it.meta}</span><h3><a href={it.href}>{it.title}</a></h3><p>{it.text}</p></div>
+                {it.img && <a href={it.href} tabindex="-1" aria-hidden="true"><img src={`/assets/${it.img}-720.webp`} srcset={shot(it.img)} sizes="(min-width: 52rem) 15rem, 100vw" width={it.w} height={it.h} loading="lazy" decoding="async" alt="" /></a>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))}
+
+    <section class="row" aria-labelledby="talk">
+      <div class="label">Next</div>
+      <div class="body">
+        <h2 id="talk" class="tight">Want to talk about any of this?</h2>
+        <div class="actions flush"><a class="button" href="/contact/">Ways to reach me</a><a class="textlink" href="/ideas/">Read the writing&nbsp;→</a></div>
+      </div>
+    </section>
+  </div>
+</main>
 </Base>
+
+<style>
+.rows .thumb img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+</style>

@@ -1,7 +1,7 @@
 import { articles } from './articles.js';
 
 const SITE = 'https://davidwaynebaxter.com';
-const AUTHOR = { '@type': 'Person', name: 'David Wayne Baxter', url: SITE + '/' };
+const AUTHOR = { '@type': 'Person', '@id': SITE + '/#person', name: 'David Wayne Baxter', url: SITE + '/' };
 
 /** BreadcrumbList from [[name, "/path/"], ...], Home first. */
 export const crumbs = (items) => ({

@@ -35,7 +35,7 @@ export const articles = {
   "/ai/techdrift/": {
     "type": "TechArticle",
     "headline": "TechDrift",
-    "description": "TechDrift and its sister products GamingDrift and SportsDrift are evidence-first signal products with inspectable public signals, private-by-default accounts, brand-isolated operations, and production release discipline.",
+    "description": "TechDrift and its sister products GamingDrift and SportsDrift are evidence-first trend products with inspectable public signals, private-by-default accounts, brand-isolated operations, and production release discipline.",
     "image": "/assets/og/og-ai.jpg",
     "published": "2026-10-16",
     "modified": "2026-11-23"

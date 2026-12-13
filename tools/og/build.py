@@ -13,20 +13,22 @@ OUT = ROOT / 'public' / 'assets' / 'og'
 CHROME = shutil.which('chromium') or shutil.which('chromium-browser') or shutil.which('google-chrome')
 
 CARDS = {
-    'default':      dict(kicker='Senior Engineering Manager', title='David Wayne Baxter', sub='20+ years leading platform teams that ship reliably and stay together.', image='headshot-20260906-960.webp', portrait='1'),
-    'ai':           dict(kicker='AI Work', title='Applying AI to engineering leadership', sub='Projects built with AI, each with a write-up of how it works.', image='em-dashboard-board-light.webp'),
-    'bug-manager':  dict(kicker='AI Work · Case study', title='Agentic bug management', sub='A ranked list a team can burn down.', image='bug-manager-find-light.webp'),
-    'sprint-ledger': dict(kicker='AI Work · Case study', title='Sprint Ledger', sub='An engineering-manager dashboard built with Claude.', image='em-dashboard-board-light.webp'),
-    'drop-shipping': dict(kicker='AI Work · Case study', title='Drop shipping automation', sub='Nine AI agents, from request to live listing.', image='ai-dsa-workflow.webp'),
-    'homepage':     dict(kicker='AI Work · Case study', title='A private dashboard configured with AI', sub='Live cards for every service in the lab.', image='ai-homepage-cards.webp'),
-    'content-delivery': dict(kicker='Experience · Case study', title='From 30–60 seconds to 30–60 milliseconds', sub='Replacing the service that carries a sportsbook’s client data.'),
-    'ai-leadership': dict(kicker='Ideas · Essay', title='AI doesn’t replace engineering management', sub='It changes what managers manage.', image='ideas-ai-leadership-card.webp'),
-    'ai-trust':     dict(kicker='Ideas · Essay', title='AI didn’t make us faster', sub='Trust is why.', image='ideas-ai-trust-card.webp'),
-    'retention':    dict(kicker='Ideas · Essay', title='Six promotions, one departure', sub='What keeps engineers on a team.', image='ideas-retention-card.webp'),
-    'ideas':        dict(kicker='Ideas', title='Writing on engineering leadership and AI', sub='Essays on leading teams and how AI changes the work.', image='ideas-banner.webp'),
+    'default':      dict(kicker='Engineering Leader', title='David Wayne Baxter', sub='Reliable platforms, and the teams that want to stay on them.', image='headshot-20260906-960.webp', portrait='1'),
+    'about':        dict(kicker='About', title='Trust and respect beat panic and confusion', sub='How I lead, and what I do when I’m not.', image='headshot-20260906-960.webp', portrait='1'),
+    'now':          dict(kicker='Now', title='What I’m doing this month', sub='Building, learning, the lab, and the rest of it.'),
+    'ai':           dict(kicker='Work', title='Things I built, and what they got wrong first', sub='At work and on my own time, with the decisions behind them.', image='em-dashboard-board-light.webp'),
+    'bug-manager':  dict(kicker='Work · Case study', title='Agentic bug management', sub='A ranked list a team can burn down.', image='bug-manager-find-light.webp'),
+    'sprint-ledger': dict(kicker='Work · Case study', title='Sprint Ledger', sub='Who’s overloaded, who’s stuck, what’s waiting on review.', image='em-dashboard-board-light.webp'),
+    'drop-shipping': dict(kicker='Work · Case study', title='My first AI business', sub='Nine AI agents, from request to live listing.', image='ai-dsa-workflow.webp'),
+    'homepage':     dict(kicker='Work · Case study', title='A private dashboard configured with AI', sub='Live cards for every service in the lab.', image='ai-homepage-cards.webp'),
+    'content-delivery': dict(kicker='Work · Case study', title='From 30–60 seconds to 30–60 milliseconds', sub='Replacing the service that carries a sportsbook’s client data.'),
+    'ai-leadership': dict(kicker='Writing · Essay', title='AI doesn’t replace engineering management', sub='It changes what managers manage.'),
+    'ai-trust':     dict(kicker='Writing · Essay', title='AI didn’t make us faster', sub='Trust is why.'),
+    'retention':    dict(kicker='Writing · Essay', title='Six promotions, one departure', sub='What keeps engineers on a team.'),
+    'ideas':        dict(kicker='Writing', title='Notes on leading engineers, and lately, agents', sub='One idea per essay, argued with something I actually saw.'),
     'fun':           dict(kicker='Fun', title='Things I do for fun', sub='Stories from outside the engineering org.', image='fun-card.webp'),
     'kindness-claus': dict(kicker='Fun · Story', title='The Kindness Claus', sub='A white beard, a panicked phone call, and a million lights.', image='fun-card.webp'),
-    'engineering-lab': dict(kicker='Engineering Lab', title='Engineering Lab', sub='Proxmox, OPNsense, Docker and Home Assistant, documented.'),
+    'engineering-lab': dict(kicker='Lab', title='The lab', sub='A hypervisor, a firewall, a service host, and tested restores.'),
 }
 
 def main():
