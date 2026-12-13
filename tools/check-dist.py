@@ -37,7 +37,8 @@ def check_contact(rel, text):
     visible = re.sub(r'<(script|style)\b.*?</\1>', '', text, flags=re.S)
     if re.search(r'(?:href|action)="(?:mailto|tel):', text, flags=re.I): errors.append(f'{rel}: mailto:/tel: link')
     plain = htmllib.unescape(re.sub(r'<[^>]+>', ' ', visible))
-    for m in EMAIL.finditer(plain):
+    # Emails are checked against the raw source too (JSON-LD, attributes, scripts), not only the visible text.
+    for m in EMAIL.finditer(plain + ' ' + htmllib.unescape(text)):
         if re.search(r'@example\.(?:com|org|net)$', m.group(0)): continue  # RFC 2606 placeholders in how-to guides
         errors.append(f'{rel}: email address in page ({m.group(0)})')
     for m in PHONE.finditer(plain):

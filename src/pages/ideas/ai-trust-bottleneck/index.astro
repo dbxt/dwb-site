@@ -6,7 +6,7 @@ import '../../../styles/essay.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Ideas", "/ideas/"], ["AI and trust", "/ideas/ai-trust-bottleneck/"]]),
+  crumbs([["Home", "/"], ["Writing", "/ideas/"], ["AI and trust", "/ideas/ai-trust-bottleneck/"]]),
   article("/ideas/ai-trust-bottleneck/"),
 ];
 ---
@@ -25,14 +25,14 @@ const schema = [
     <div class="wrap">
 
       <div class="article-head">
-        <Crumbs items={[{"label": "Ideas", "href": "/ideas/"}, {"label": "AI and trust"}]} />
+        <Crumbs items={[{"label": "Writing", "href": "/ideas/"}, {"label": "AI and trust"}]} />
         <h1>AI didn’t make us faster. Trust is why.</h1>
         <p class="lede">AI can do the work faster than an organization can learn to trust it with the decisions. That gap, not the model, sets the pace.</p>
         <p class="byline">By David Wayne Baxter · <time datetime="2026-09-24">September 24, 2026</time> · 6 min read</p>
       </div>
 
     <article class="essay">
-      <p>At my last company, we put AI everywhere in how we built software. Requirements. Code. Reviews. Tests. Documentation.</p>
+      <p>At a company I worked for, we put AI everywhere in how we built software. Requirements. Code. Reviews. Tests. Documentation.</p>
       <p>And our feature delivery barely got faster.</p>
       <p>That bothered me, because by almost every AI productivity story, we should have been flying. Eventually I realized we were optimizing the wrong thing. Coding wasn’t the bottleneck. Trust was.</p>
       <p>It was not for lack of enthusiasm. AI spread through the company like wildfire. Every chart, slide deck, dashboard and report carried the aroma of AI generation, and developers used it to write code, check code and even deploy code.</p>

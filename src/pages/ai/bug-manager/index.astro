@@ -6,13 +6,13 @@ import '../../../styles/workflow.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["AI Work", "/ai/"], ["Agentic Bug Management", "/ai/bug-manager/"]]),
+  crumbs([["Home", "/"], ["Work", "/ai/"], ["Agentic Bug Management", "/ai/bug-manager/"]]),
   article("/ai/bug-manager/"),
 ];
 ---
 <Base
   schema={schema}
-  title="Agentic Bug Management | AI Work | David Wayne Baxter"
+  title="Agentic Bug Management | Work | David Wayne Baxter"
   description="Case study: Claude agents scan a dozen repositories, rank what they find, log Jira tickets, and give a team one ranked list to burn down."
   canonical="/ai/bug-manager/"
   ogImage="/assets/og/og-bug-manager.jpg"
@@ -24,7 +24,7 @@ const schema = [
     <div class="wrap">
 
       <div class="page-head">
-        <Crumbs items={[{"label": "AI Work", "href": "/ai/"}, {"label": "Bug Manager"}]} />
+        <Crumbs items={[{"label": "Work", "href": "/ai/"}, {"label": "Bug Manager"}]} />
         <h1>Agentic bug management: a ranked list a team can burn down.</h1>
         <p class="lede">AI agents scanned more than a dozen repositories, from backend services to front-end clients, for data-consistency problems, failure risks, security issues, and code smells. They logged what they found as prioritized Jira tickets, attempted a fix for each issue and opened a pull request for review, and gave the team a shared, ranked dashboard that linked every bug to its pull request.</p>
         <div class="actions">

@@ -22,7 +22,7 @@ export const articles = {
     "description": "Case study of Sprint Ledger, an engineering-manager dashboard built with Claude that rates each person Red, Amber or Green on capacity, pace and PRs.",
     "image": "/assets/og/og-sprint-ledger.jpg",
     "published": "2026-09-19",
-    "modified": "2026-11-25"
+    "modified": "2026-12-12"
   },
   "/ai/homepage/": {
     "type": "TechArticle",
@@ -38,7 +38,7 @@ export const articles = {
     "description": "TechDrift and its sister products GamingDrift and SportsDrift are evidence-first trend products with inspectable public signals, private-by-default accounts, brand-isolated operations, and production release discipline.",
     "image": "/assets/og/og-ai.jpg",
     "published": "2026-10-16",
-    "modified": "2026-11-23"
+    "modified": "2026-12-12"
   },
   "/experience/content-delivery-service/": {
     "type": "TechArticle",
@@ -54,7 +54,7 @@ export const articles = {
     "description": "A white beard, a panicked phone call and a next-day Amazon delivery turned into five years as Santa in a neighborhood light show.",
     "image": "/assets/og/og-kindness-claus.jpg",
     "published": "2026-09-21",
-    "modified": "2026-11-12"
+    "modified": "2026-12-12"
   },
   "/ideas/ai-agents-team-of-juniors/": {
     "type": "Article",
@@ -70,7 +70,7 @@ export const articles = {
     "description": "AI doesn't replace engineering management. It changes what managers manage. Six habits from building four AI systems alongside TechDrift.",
     "image": "/assets/og/og-ai-leadership.jpg",
     "published": "2026-09-21",
-    "modified": "2026-11-25"
+    "modified": "2026-12-12"
   },
   "/ideas/ai-trust-bottleneck/": {
     "type": "Article",
@@ -78,7 +78,7 @@ export const articles = {
     "description": "AI sped up coding without speeding up the system around it. The time lives in the human checkpoints, and the AI trust bottleneck is what keeps people there.",
     "image": "/assets/og/og-ai-trust.jpg",
     "published": "2026-09-24",
-    "modified": "2026-11-12"
+    "modified": "2026-12-12"
   },
   "/ideas/innovation-sprint/": {
     "type": "Article",
@@ -86,7 +86,7 @@ export const articles = {
     "description": "Innovation sprints aren't fun time. They're a structural investment in the kind of engineering culture that makes good delivery the norm. Here's what the best version looks like.",
     "image": "/assets/og/og-ideas.jpg",
     "published": "2026-10-03",
-    "modified": "2026-11-12"
+    "modified": "2026-12-12"
   },
   "/ideas/what-keeps-engineers/": {
     "type": "Article",
@@ -94,7 +94,7 @@ export const articles = {
     "description": "Over three and a half years and about 25 people, six engineers were promoted and one left. How I hire, pair and advocate for engineers so they grow on the team.",
     "image": "/assets/og/og-retention.jpg",
     "published": "2026-09-25",
-    "modified": "2026-11-25"
+    "modified": "2026-12-12"
   },
   "/lab/proxmox/docker-host/": {
     "type": "TechArticle",

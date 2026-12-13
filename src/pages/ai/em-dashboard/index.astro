@@ -6,13 +6,13 @@ import '../../../styles/tables.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["AI Work", "/ai/"], ["Sprint Ledger", "/ai/em-dashboard/"]]),
+  crumbs([["Home", "/"], ["Work", "/ai/"], ["Sprint Ledger", "/ai/em-dashboard/"]]),
   article("/ai/em-dashboard/"),
 ];
 ---
 <Base
   schema={schema}
-  title="Sprint Ledger | AI Work | David Wayne Baxter"
+  title="Sprint Ledger | Work | David Wayne Baxter"
   description="Case study of Sprint Ledger, an engineering-manager dashboard built with Claude that rates each person Red, Amber or Green on capacity, pace and PRs."
   canonical="/ai/em-dashboard/"
   ogDescription="Sprint Ledger: an engineering-manager sprint dashboard built with Claude, with a case study on the rules, the design decisions, and how AI was used."
@@ -25,7 +25,7 @@ const schema = [
     <div class="wrap">
 
       <div class="page-head">
-        <Crumbs items={[{"label": "AI Work", "href": "/ai/"}, {"label": "Sprint Ledger"}]} />
+        <Crumbs items={[{"label": "Work", "href": "/ai/"}, {"label": "Sprint Ledger"}]} />
         <h1>Sprint Ledger: an engineering-manager dashboard.</h1>
         <p class="lede">Sprint Ledger answers three questions before a sprint slips: who’s overloaded, who’s stuck, and whose work is waiting on review. It’s guidance only. It doesn’t rank people and it doesn’t decide anything.</p>
         <p class="lede muted">I built it with Claude. It rolls each person’s capacity, pace, and open pull requests into a Red, Amber, or Green read, and drafts a starting point for the next one on one.</p>

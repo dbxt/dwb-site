@@ -6,7 +6,7 @@ import '../../../../styles/tables.css';
 import { crumbs, article } from '../../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Engineering Lab", "/lab/"], ["Proxmox", "/lab/proxmox/"], ["Docker Host", "/lab/proxmox/docker-host/"]]),
+  crumbs([["Home", "/"], ["Lab", "/lab/"], ["Proxmox", "/lab/proxmox/"], ["Docker Host", "/lab/proxmox/docker-host/"]]),
   article("/lab/proxmox/docker-host/"),
 ];
 ---
@@ -24,7 +24,7 @@ const schema = [
     <div class="wrap">
 
       <div class="page-head">
-        <Crumbs items={[{"label": "Engineering Lab", "href": "/lab/"}, {"label": "Proxmox", "href": "/lab/proxmox/"}, {"label": "Docker Host"}]} />
+        <Crumbs items={[{"label": "Lab", "href": "/lab/"}, {"label": "Proxmox", "href": "/lab/proxmox/"}, {"label": "Docker Host"}]} />
         <h1>Docker Host</h1>
         <p class="lede">The Docker host is a virtual machine on Proxmox that runs my containerized services.</p>
         <div class="note">

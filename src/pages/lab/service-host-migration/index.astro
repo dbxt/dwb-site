@@ -6,7 +6,7 @@ import '../../../styles/tables.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Engineering Lab", "/lab/"], ["Service Host Migration", "/lab/service-host-migration/"]]),
+  crumbs([["Home", "/"], ["Lab", "/lab/"], ["Service Host Migration", "/lab/service-host-migration/"]]),
   article("/lab/service-host-migration/"),
 ];
 ---
@@ -26,7 +26,7 @@ const schema = [
     <div class="wrap">
 
       <div class="page-head">
-        <Crumbs items={[{"label": "Engineering Lab", "href": "/lab/"}, {"label": "Service Host Migration"}]} />
+        <Crumbs items={[{"label": "Lab", "href": "/lab/"}, {"label": "Service Host Migration"}]} />
         <h1>Service Host Migration</h1>
         <p class="lede">A self-hosted platform migration from a constrained Docker VM to a dedicated service host, with Git-backed configuration, monitoring, backups, rollback posture, and a restore drill.</p>
         <div class="note">

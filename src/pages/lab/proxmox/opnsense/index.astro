@@ -6,7 +6,7 @@ import '../../../../styles/tables.css';
 import { crumbs, article } from '../../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Engineering Lab", "/lab/"], ["Proxmox", "/lab/proxmox/"], ["OPNsense", "/lab/proxmox/opnsense/"]]),
+  crumbs([["Home", "/"], ["Lab", "/lab/"], ["Proxmox", "/lab/proxmox/"], ["OPNsense", "/lab/proxmox/opnsense/"]]),
   article("/lab/proxmox/opnsense/"),
 ];
 ---
@@ -24,7 +24,7 @@ const schema = [
     <div class="wrap">
 
       <div class="page-head">
-        <Crumbs items={[{"label": "Engineering Lab", "href": "/lab/"}, {"label": "Proxmox", "href": "/lab/proxmox/"}, {"label": "OPNsense"}]} />
+        <Crumbs items={[{"label": "Lab", "href": "/lab/"}, {"label": "Proxmox", "href": "/lab/proxmox/"}, {"label": "OPNsense"}]} />
         <h1>OPNsense</h1>
         <p class="lede">OPNsense is an open-source firewall and routing platform. In my lab it runs as a virtual machine on Proxmox.</p>
         <div class="note">

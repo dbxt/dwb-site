@@ -4,7 +4,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import { crumbs, article } from '../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Engineering Lab", "/lab/"]]),
+  crumbs([["Home", "/"], ["Lab", "/lab/"]]),
 ];
 ---
 <Base
@@ -73,7 +73,7 @@ const schema = [
           <h2 id="runs">The lab is now split by responsibility.</h2>
           <p><b><a href="/lab/proxmox/opnsense/">OPNsense</a>.</b> The firewall and router, running OPNsense in a virtual machine with 4 virtual CPUs and 2 GiB of memory. It sits between the two Ethernet ports. Its page has step-by-step guides for static IP mappings, a WireGuard VPN, Unbound ad blocking, and a Caddy reverse proxy.</p>
           <p><b>Dedicated service host.</b> The application platform now runs on a dedicated Docker host with Compose stacks grouped by purpose: infrastructure, organizer tools, analytics, AI tooling, backups, media and photos. Stack definitions are reconciled into Git and deployed through Komodo. The dashboard is also the subject of a <a href="/ai/homepage/">case study on configuring it with AI</a>.</p>
-          <p><b><a href="/lab/service-host-migration/">Service host migration</a>.</b> The migration moved the active self-hosted platform off the constrained Docker VM, retired a stale duplicate analytics stack, reconciled live definitions into Git and proved recovery with a restore drill..</p>
+          <p><b><a href="/lab/service-host-migration/">Service host migration</a>.</b> The migration moved the active self-hosted platform off the constrained Docker VM, retired a stale duplicate analytics stack, reconciled live definitions into Git and proved recovery with a restore drill.</p>
           <p><b><a href="/lab/proxmox/home-assistant/">Home Assistant OS</a>.</b> Home Assistant OS in a virtual machine with 2 virtual CPUs and 4 GiB of memory. It needs UEFI firmware, so its virtual machine is built a little differently from the other two, and one USB device on the host is passed through to it.</p>
         </div>
       </section>
