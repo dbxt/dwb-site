@@ -11,7 +11,9 @@
 /ai/ai-and-engineering-leadership /ideas/ai-and-engineering-leadership/ 301
 /ai/ai-and-engineering-leadership/ /ideas/ai-and-engineering-leadership/ 301
 
-# Retired duplicates of /contact/ and /experience/
+# Retired duplicates of /contact/ and /experience/. /connect/ was merged into /contact/.
+/connect /contact/ 301
+/connect/ /contact/ 301
 /contact.html /contact/ 301
 /experience.html /experience/ 301
 

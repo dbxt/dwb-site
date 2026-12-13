@@ -24,8 +24,6 @@ interface Props {
   /** Primary-nav highlight (see SiteHeader). */
   navCurrent?: string;
   navKind?: 'page' | 'true';
-  /** The Connect page lists itself in the footer. */
-  footerConnect?: boolean;
   /** JSON-LD nodes for the page, built with crumbs() / article() from src/lib/schema.js. */
   schema?: object[];
 }
@@ -45,7 +43,6 @@ const {
   social = true,
   navCurrent,
   navKind,
-  footerConnect = false,
   schema,
 } = Astro.props;
 const url = canonical ? SITE + canonical : undefined;
@@ -85,6 +82,7 @@ const image = SITE + ogImage;
   <link rel="icon" href="/assets/dwb-favicon-64.png?v=20261112" type="image/png" sizes="64x64" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="David Wayne Baxter" href="/feed.xml" />
   <meta name="theme-color" content="#ffffff" />
   <script is:inline>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t);d.className+=" js"})()</script>
   <link rel="preload" href="/assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -98,6 +96,6 @@ const image = SITE + ogImage;
   <a class="skip" href="#main">Skip to content</a>
   <SiteHeader current={navCurrent} kind={navKind} />
   <slot />
-  <SiteFooter connect={footerConnect} />
+  <SiteFooter />
 </body>
 </html>

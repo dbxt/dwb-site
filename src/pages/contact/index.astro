@@ -1,50 +1,63 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { crumbs, article } from '../../lib/schema.js';
+import { crumbs } from '../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Contact", "/contact/"]]),
+  crumbs([['Home', '/'], ['Contact', '/contact/']]),
   {
-    "@type": "ContactPage",
-    "url": "https://davidwaynebaxter.com/contact/",
-    "name": "Contact | David Wayne Baxter"
+    '@type': 'ContactPage',
+    url: 'https://davidwaynebaxter.com/contact/',
+    name: 'Contact | David Wayne Baxter',
+    about: { '@id': 'https://davidwaynebaxter.com/#person' },
   },
+];
+
+const ext = (href: string, text: string) => ({ href, text });
+const elsewhere: [string, { href: string; text: string }[]][] = [
+  ['Code', [ext('https://github.com/dbxt', 'github.com/dbxt'), ext('https://hub.docker.com/u/dbxt', 'Docker Hub')]],
+  ['Writing', [ext('https://dev.to/davidwaynebax', 'dev.to/davidwaynebax')]],
+  ['Posting', [ext('https://bsky.app/profile/davidwaynebaxter.com', 'Bluesky @davidwaynebaxter.com'), ext('https://x.com/davidwaynebax', 'X @davidwaynebax'), ext('https://www.threads.com/@davidwaynebax', 'Threads @davidwaynebax')]],
+  ['Photos and video', [ext('https://www.instagram.com/davidwaynebax/', 'Instagram @davidwaynebax'), ext('https://www.tiktok.com/@davidwaynebax', 'TikTok @davidwaynebax')]],
+  ['Products', [ext('https://techdrift.app/', 'TechDrift'), ext('https://sportsdrift.app/', 'SportsDrift'), ext('https://gamingdrift.app/', 'GamingDrift')]],
 ];
 ---
 <Base
   schema={schema}
   title="Contact | David Wayne Baxter"
-  description="Get in touch with David Wayne Baxter, engineering leader with 20+ years building reliable platforms and teams. LinkedIn is the best way to reach him."
+  description="How to reach David Wayne Baxter, engineering leader in Los Angeles: LinkedIn for working together, Bluesky or X for something he wrote or built, plus every profile in one place."
   canonical="/contact/"
-  ogDescription="Engineering leader, still in the details. Reach out on LinkedIn."
   navCurrent="/contact/"
-  navKind="page"
 >
 <main id="main">
-    <div class="wrap">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="mono">Contact</p>
+      <h1>Say hello.</h1>
+      <p class="lede">I read everything that’s written by a person. The fastest way to reach me depends on why you’re writing.</p>
+    </div>
 
-      <div class="page-head">
-        <p class="mono">Contact</p>
-        <h1>Let’s talk about your engineering organization.</h1>
-        <p class="lede">LinkedIn is the best way to reach me. My profile there has my full work history and recommendations.</p>
-        <p class="lede muted">I am building TechDrift, a trend-discovery product I designed, shipped, and now run with AI agents. <a class="textlink" href="/ai/techdrift/">See the case study&nbsp;→</a></p>
-        <div class="actions">
-          <a class="button" href="https://www.linkedin.com/in/davidwbaxter/" rel="me noopener" target="_blank">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-        </div>
+    <section class="row first" aria-labelledby="purpose">
+      <div class="label">By purpose</div>
+      <div class="body">
+        <h2 id="purpose" class="sr-only">By purpose</h2>
+        <ul class="rows">
+          <li><h3>Working together, or comparing notes on leading engineering teams</h3><p><a class="textlink" href="https://www.linkedin.com/in/davidwbaxter/" rel="me noopener" target="_blank">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>. My full work history and recommendations are there too.</p></li>
+          <li><h3>Something I wrote or built</h3><p>Reply on <a class="textlink" href="https://bsky.app/profile/davidwaynebaxter.com" rel="me noopener" target="_blank">Bluesky<span class="sr-only"> (opens in a new tab)</span></a> or <a class="textlink" href="https://x.com/davidwaynebax" rel="me noopener" target="_blank">X<span class="sr-only"> (opens in a new tab)</span></a>. Disagreement welcome.</p></li>
+        </ul>
       </div>
+    </section>
 
-      <div class="spec-wrap">
+    <section class="row" aria-labelledby="elsewhere">
+      <div class="label">Everywhere else</div>
+      <div class="body">
+        <h2 id="elsewhere" class="sr-only">Everywhere else</h2>
         <dl class="spec">
-          <div><dt>Current focus</dt><dd>Agentic engineering workflows, platform reliability, organizational design for human + AI teams</dd></div>
-          <div><dt>Most recent role</dt><dd>Senior Engineering Manager, Fanatics Betting and Gaming (March 2023 – September 2026)</dd></div>
-          <div><dt>Location</dt><dd>Los Angeles metropolitan area</dd></div>
-          <div><dt>Best channel</dt><dd><a href="https://www.linkedin.com/in/davidwbaxter/" rel="me noopener" target="_blank">linkedin.com/in/davidwbaxter<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
-          <div><dt>GitHub</dt><dd><a href="https://github.com/dbxt" rel="me noopener" target="_blank">github.com/dbxt<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
-          <div><dt>All profiles</dt><dd><a href="/connect/">davidwaynebaxter.com/connect</a></dd></div>
-          <div><dt>Docker Hub</dt><dd><a href="https://hub.docker.com/u/dbxt" rel="me noopener" target="_blank">hub.docker.com/u/dbxt<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+          {elsewhere.map(([label, links]) => (
+            <div><dt>{label}</dt><dd>{links.map((l, i) => <Fragment>{i > 0 && ' · '}<a href={l.href} rel="me noopener" target="_blank">{l.text}<span class="sr-only"> (opens in a new tab)</span></a></Fragment>)}</dd></div>
+          ))}
         </dl>
       </div>
-
-    </div>
-  </main>
+    </section>
+  </div>
+</main>
 </Base>

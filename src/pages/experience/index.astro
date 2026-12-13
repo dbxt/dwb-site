@@ -8,19 +8,7 @@ const schema = [
     "@type": "ProfilePage",
     "url": "https://davidwaynebaxter.com/experience/",
     "name": "Experience | David Wayne Baxter",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "David Wayne Baxter",
-      "url": "https://davidwaynebaxter.com/",
-      "jobTitle": "Engineering Leader",
-      "sameAs": [
-        "https://www.linkedin.com/in/davidwbaxter",
-        "https://github.com/dbxt",
-        "https://hub.docker.com/u/dbxt",
-        "https://dev.to/davidwaynebax",
-        "https://about.me/dbaxter"
-      ]
-    }
+    "mainEntity": { "@id": "https://davidwaynebaxter.com/#person" }
   },
 ];
 ---
@@ -30,8 +18,8 @@ const schema = [
   description="Career history of David Wayne Baxter: platform teams at Fanatics Betting and Gaming, Carvana and Rosetta Stone, plus earlier roles as CTO and director."
   canonical="/experience/"
   ogDescription="Roles, responsibilities, and results from more than 20 years in software engineering and engineering leadership."
-  navCurrent="/experience/"
-  navKind="page"
+  navCurrent="/about/"
+  navKind="true"
 >
 <main id="main">
     <div class="wrap">
@@ -162,15 +150,15 @@ const schema = [
 
       <section class="earlier" aria-labelledby="earlier">
         <div class="role">
-          <div class="when">1999 – 2011</div>
+          <div class="when">Earlier</div>
           <div>
             <h2 id="earlier">Earlier engineering roles</h2>
             <ul>
-              <li><b>Principal Software Engineer, Dotnet Tech</b> (2010–2011). Sole developer of a secure portal for managing inventory and research protocols, with automated workflows to ensure regulatory compliance.</li>
-              <li><b>Software Engineer, DefenseWeb Technologies</b> (2005–2010). Designed and built .NET applications for military family services under Department of Defense contracts, and held ADP-II/IT-2 clearance. Served as the company’s technical expert for SharePoint and Wowza Media Server, and helped the team grow to more than 100 people before the company’s sale to Humana Military Healthcare.</li>
-              <li><b>Software Engineer, Web Technologies, LLC</b> (2000–2005). Architect and lead developer of the company’s learning-management platform and corporate intranet, and a skills mentor to other engineers.</li>
-              <li><b>Web Application Developer, Planet Earth</b> (2000). Built the rich browser client for a hotel reservation system and designed the XML data interface between its applications.</li>
-              <li><b>Web Application Developer, QuantumShift</b> (1999–2000). Built ColdFusion and ASP applications for web-based ordering and management of telecommunications services.</li>
+              <li><b>Principal Software Engineer, Dotnet Tech</b>. Sole developer of a secure portal for managing inventory and research protocols, with automated workflows to ensure regulatory compliance.</li>
+              <li><b>Software Engineer, DefenseWeb Technologies</b>. Designed and built .NET applications for military family services under Department of Defense contracts, and held ADP-II/IT-2 clearance. Served as the company’s technical expert for SharePoint and Wowza Media Server, and helped the team grow to more than 100 people before the company’s sale to Humana Military Healthcare.</li>
+              <li><b>Software Engineer, Web Technologies, LLC</b>. Architect and lead developer of the company’s learning-management platform and corporate intranet, and a skills mentor to other engineers.</li>
+              <li><b>Web Application Developer, Planet Earth</b>. Built the rich browser client for a hotel reservation system and designed the XML data interface between its applications.</li>
+              <li><b>Web Application Developer, QuantumShift</b>. Built ColdFusion and ASP applications for web-based ordering and management of telecommunications services.</li>
             </ul>
           </div>
         </div>
@@ -196,7 +184,7 @@ const schema = [
         <div class="body">
           <h2 id="contact" class="tight">Interested in a conversation?</h2>
           <div class="actions flush">
-            <a class="button" href="https://www.linkedin.com/in/davidwbaxter/" rel="me noopener" target="_blank">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="button" href="/contact/">Ways to reach me</a>
           </div>
         </div>
       </section>
