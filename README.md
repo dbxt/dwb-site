@@ -1,7 +1,8 @@
 # davidwaynebaxter.com
 
 Static site built with [Astro](https://astro.build). Every page is plain HTML at build time. There is no client-side
-framework; the only scripts are the theme/menu toggle and Google Analytics with web-vitals reporting.
+framework; the only scripts are the theme/menu toggle and self-hosted, cookieless Matomo with web-vitals reporting.
+No email address, phone number or street address is ever published; `tools/check-dist.py` fails the build if one appears.
 
 ## Layout
 
@@ -59,8 +60,10 @@ that file also feeds the home page "Latest" list, and `article()` fails the buil
   `<lastmod>` taken from git (the last commit that touched the page, or today if it has uncommitted edits). Add
   `[skip-lastmod]` to a commit message when a change does not alter page content. New pages need a `changefreq` and
   `priority` entry in the `META` table in that file, or they get monthly / 0.5.
-- **Home page "Latest"** shows the three newest entries in `src/lib/articles.js` that sit under Ideas, AI Work,
-  Engineering Lab or Fun.
+- **Home page "Latest"** shows the three newest entries in `src/lib/articles.js` that sit under Writing (`/ideas/`),
+  Work (`/ai/`), Lab or Fun. The same file feeds the Writing index and the Atom feed at `/feed.xml`.
+- **Nav labels vs. URLs:** "Work" is `/ai/` and "Writing" is `/ideas/`; the URLs were kept to avoid breaking links.
+- **/now/** has an `UPDATED` constant at the top; the build warns when it is more than 45 days old.
 
 ## Checks
 

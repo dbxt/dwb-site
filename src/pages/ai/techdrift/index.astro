@@ -6,19 +6,19 @@ import '../../../styles/guides.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["AI Work", "/ai/"], ["TechDrift", "/ai/techdrift/"]]),
+  crumbs([["Home", "/"], ["Work", "/ai/"], ["TechDrift", "/ai/techdrift/"]]),
   article("/ai/techdrift/"),
 ];
 ---
 <Base
   schema={schema}
-  title="TechDrift | AI Work | David Wayne Baxter"
+  title="TechDrift | Work | David Wayne Baxter"
   description="TechDrift and its sister products GamingDrift and SportsDrift: evidence-first products with inspectable public signals, private-by-default accounts, brand-isolated operations, and production release discipline."
   canonical="/ai/techdrift/"
   ogType="article"
-  ogDescription="Three evidence-first signal products with inspectable public signals, private-by-default accounts, brand-isolated operations, and production release discipline."
+  ogDescription="Three evidence-first trend products with inspectable public signals, private-by-default accounts, brand-isolated operations, and production release discipline."
   ogImage="/assets/og/og-ai.jpg"
-  ogImageAlt="TechDrift, GamingDrift, and SportsDrift signal boards"
+  ogImageAlt="TechDrift, GamingDrift, and SportsDrift topic boards"
   navCurrent="/ai/"
   navKind="true"
 >
@@ -26,7 +26,7 @@ const schema = [
     <div class="wrap">
 
       <div class="page-head">
-        <Crumbs items={[{"label": "AI Work", "href": "/ai/"}, {"label": "TechDrift"}]} />
+        <Crumbs items={[{"label": "Work", "href": "/ai/"}, {"label": "TechDrift"}]} />
         <h1>TechDrift: evidence-first products that can be shared, trusted, and operated.</h1>
         <p class="lede">TechDrift runs on a shared engine that also powers <a class="textlink" href="https://gamingdrift.app/" target="_blank" rel="noopener">GamingDrift</a> and <a class="textlink" href="https://sportsdrift.app/" target="_blank" rel="noopener">SportsDrift</a>. Each product collects coverage from a curated catalog, groups related stories, and promotes a topic only when it holds across independent sources over time.</p>
         <p class="lede muted">The web products are live. Native Android and iOS apps are in development and coming soon.</p>
@@ -76,7 +76,7 @@ const schema = [
         <div class="label">Sharing and acquisition</div>
         <div class="body wide">
           <h2 id="sharing-h">A shareable product without giving the product away.</h2>
-          <p>Each published signal has a lightweight public teaser route designed for a link, mobile share sheet, or pasted URL. It shows the signal, status, story count, and a small set of source-labelled headlines. The next action is clear: add the signal to your own board. For a signed-in reader that goes straight to the matching topic. For everyone else it preserves the topic through signup.</p>
+          <p>Each published topic has a lightweight public teaser route designed for a link, mobile share sheet, or pasted URL. It shows the topic, status, story count, and a small set of source-labelled headlines. The next action is clear: add the signal to your own board. For a signed-in reader that goes straight to the matching topic. For everyone else it preserves the topic through signup.</p>
           <p>Daily briefs also have a token-gated online view that expires after 48 hours. Public profiles have an explicit, private-by-default sharing model, and a native share button with clipboard fallback. These surfaces make the product legible and shareable while keeping full reading, personalization, and account data inside the product.</p>
           <figure class="figure">
             <img src="/assets/img/techdrift/gamingdrift-signals-current.webp" alt="Current GamingDrift topic brief for GTA, showing lift score, story and source counts, signal health, and a momentum chart in the dark gaming theme" loading="lazy" width="1440" height="1080" />

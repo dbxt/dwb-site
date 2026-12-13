@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { crumbs, article } from '../../lib/schema.js';
+import { crumbs, article, person } from '../../lib/schema.js';
 
 const schema = [
   crumbs([["Home", "/"], ["Experience", "/experience/"]]),
@@ -8,19 +8,7 @@ const schema = [
     "@type": "ProfilePage",
     "url": "https://davidwaynebaxter.com/experience/",
     "name": "Experience | David Wayne Baxter",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "David Wayne Baxter",
-      "url": "https://davidwaynebaxter.com/",
-      "jobTitle": "Engineering Leader",
-      "sameAs": [
-        "https://www.linkedin.com/in/davidwbaxter",
-        "https://github.com/dbxt",
-        "https://hub.docker.com/u/dbxt",
-        "https://dev.to/davidwaynebax",
-        "https://about.me/dbaxter"
-      ]
-    }
+    "mainEntity": person
   },
 ];
 ---
@@ -30,8 +18,8 @@ const schema = [
   description="Career history of David Wayne Baxter: platform teams at Fanatics Betting and Gaming, Carvana and Rosetta Stone, plus earlier roles as CTO and director."
   canonical="/experience/"
   ogDescription="Roles, responsibilities, and results from more than 20 years in software engineering and engineering leadership."
-  navCurrent="/experience/"
-  navKind="page"
+  navCurrent="/about/"
+  navKind="true"
 >
 <main id="main">
     <div class="wrap">
@@ -58,7 +46,7 @@ const schema = [
             <li><b>AI-driven quality.</b> Built an agentic bug-management workflow, using Claude with a custom set of code-evaluation skills, that scans more than a dozen repositories from backend services to front-end clients. Its first pass logged more than 150 prioritized bugs in Jira, from fatal to trivial, mostly data-consistency issues and potential null-pointer failures that could have reached clients. A shared dashboard ranks them and links each bug to the pull request the agent opened with an attempted fix, and the team spends one sprint each quarter reviewing and burning the list down to keep the repositories production-ready. <a href="/ai/bug-manager/">See the case study and demo.</a></li>
             <li><b>AI-driven management.</b> Built an engineering-management dashboard that ran hourly against live Jira, GitHub, PTO calendar, and sprint capacity-planning data. Claude agents assessed team performance, capacity, and consistency and suggested topics for one-on-ones. Because it held evaluations of staff, only I and senior leadership could see it. It was guidance only: weekly standups reviewed the work, and monthly growth plan reviews adjusted plans where needed. <a href="/ai/em-dashboard/">See the case study and demo.</a></li>
             <li><b>Building the team.</b> Managed as many as 11 direct reports. I inherited one team and built two from scratch: one started with a single internal transfer, the other with two internal transfers and an acqui-hire from an acquired organization, where I assessed 12 of its engineers and brought on the five we committed to. Both new teams grew to eight engineers. Over three and a half years, there were six promotions on my team, including one person who moved into engineering management, and only one person left the company by choice.</li>
-            <li><b>Hiring.</b> Hired for team dynamic as well as technical strength, weighing compatibility, personality, and drive, to build teams that work well together and excel together.</li>
+            <li><b>Hiring.</b> Held a technical bar for every role. Past it, hired for how people talk about the people they worked with, how they handle being wrong, and whether they’re still curious.</li>
             <li><b>Partnership.</b> Met regularly with product and program partners to align on priorities and report progress.</li>
           </ul>
         </div>
@@ -162,15 +150,15 @@ const schema = [
 
       <section class="earlier" aria-labelledby="earlier">
         <div class="role">
-          <div class="when">1999 – 2011</div>
+          <div class="when">Earlier</div>
           <div>
             <h2 id="earlier">Earlier engineering roles</h2>
             <ul>
-              <li><b>Principal Software Engineer, Dotnet Tech</b> (2010–2011). Sole developer of a secure portal for managing inventory and research protocols, with automated workflows to ensure regulatory compliance.</li>
-              <li><b>Software Engineer, DefenseWeb Technologies</b> (2005–2010). Designed and built .NET applications for military family services under Department of Defense contracts, and held ADP-II/IT-2 clearance. Served as the company’s technical expert for SharePoint and Wowza Media Server, and helped the team grow to more than 100 people before the company’s sale to Humana Military Healthcare.</li>
-              <li><b>Software Engineer, Web Technologies, LLC</b> (2000–2005). Architect and lead developer of the company’s learning-management platform and corporate intranet, and a skills mentor to other engineers.</li>
-              <li><b>Web Application Developer, Planet Earth</b> (2000). Built the rich browser client for a hotel reservation system and designed the XML data interface between its applications.</li>
-              <li><b>Web Application Developer, QuantumShift</b> (1999–2000). Built ColdFusion and ASP applications for web-based ordering and management of telecommunications services.</li>
+              <li><b>Principal Software Engineer, Dotnet Tech</b>. Sole developer of a secure portal for managing inventory and research protocols, with automated workflows to ensure regulatory compliance.</li>
+              <li><b>Software Engineer, DefenseWeb Technologies</b>. Designed and built .NET applications for military family services under Department of Defense contracts, and held ADP-II/IT-2 clearance. Served as the company’s technical expert for SharePoint and Wowza Media Server, and helped the team grow to more than 100 people before the company’s sale to Humana Military Healthcare.</li>
+              <li><b>Software Engineer, Web Technologies, LLC</b>. Architect and lead developer of the company’s learning-management platform and corporate intranet, and a skills mentor to other engineers.</li>
+              <li><b>Web Application Developer, Planet Earth</b>. Built the rich browser client for a hotel reservation system and designed the XML data interface between its applications.</li>
+              <li><b>Web Application Developer, QuantumShift</b>. Built ColdFusion and ASP applications for web-based ordering and management of telecommunications services.</li>
             </ul>
           </div>
         </div>
@@ -196,7 +184,7 @@ const schema = [
         <div class="body">
           <h2 id="contact" class="tight">Interested in a conversation?</h2>
           <div class="actions flush">
-            <a class="button" href="https://www.linkedin.com/in/davidwbaxter/" rel="me noopener" target="_blank">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="button" href="/contact/">Ways to reach me</a>
           </div>
         </div>
       </section>

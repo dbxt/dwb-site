@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import { crumbs, person } from '../../lib/schema.js';
+
+const schema = [
+  crumbs([['Home', '/'], ['About', '/about/']]),
+  {
+    '@type': 'ProfilePage',
+    url: 'https://davidwaynebaxter.com/about/',
+    name: 'About | David Wayne Baxter',
+    mainEntity: person,
+  },
+];
+
+const principles = [
+  ['I don’t hire heroes. I hire a team.', 'There’s a technical bar for the role and I hold it. Past the bar, I’m listening for how someone talks about the people they worked with, how they handle being wrong, and whether they’re still curious. Most of that can be coached. It’s still easier to start with.'],
+  ['Find the actual problem before naming it.', 'Velocity complaints are usually scoping problems. Communication breakdowns are usually alignment problems. I check the real thing first, and I bring data to the conversation instead of speculation.'],
+  ['Make the safe path the easy path.', 'Reliability is a product. Monitors generated from a template, automated validation and rollback, so shipping often doesn’t depend on individual heroics.'],
+  ['The customer doesn’t care which engineer was right.', 'They just want the best product possible. In architecture debates I’d rather combine two good ideas than crown one.'],
+  ['If a hire doesn’t work, the miss is mine.', 'I set the gates, give real time and real coaching, and own the outcome either way.'],
+];
+---
+<Base
+  schema={schema}
+  title="About | David Wayne Baxter"
+  description="How David Wayne Baxter leads engineering teams, what he’s curious about, and what he does off the clock."
+  canonical="/about/"
+  ogImage="/assets/og/og-about.jpg"
+  ogImageAlt="About David Wayne Baxter"
+  navCurrent="/about/"
+>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="mono">About</p>
+      <h1>You get more done with trust and respect than with panic and confusion.</h1>
+      <p class="lede">That’s the whole management philosophy. The rest of this page is how it shows up in practice, and a little about the person behind it.</p>
+    </div>
+
+    <section class="row first" aria-labelledby="here">
+      <div class="label">How I got here</div>
+      <div class="body">
+        <h2 id="here" class="sr-only">How I got here</h2>
+        <p>I moved from engineering into management twice. Both times for the same reason: I’d had enough ineffective managers to know exactly what I’d wanted from one, and I wanted to be that for somebody else.</p>
+        <p>Since then I’ve led teams in sportsbook, automotive e-commerce, language learning and digital health, from four engineers to twenty, and as many as eleven direct reports at once. I still build things, mostly because it’s how I learn. <a class="textlink" href="/experience/">Full experience&nbsp;→</a></p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="lead">
+      <div class="label">How I lead</div>
+      <div class="body">
+        <h2 id="lead" class="sr-only">How I lead</h2>
+        <ul class="rows">
+          {principles.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="curious">
+      <div class="label">What I’m curious about</div>
+      <div class="body">
+        <h2 id="curious" class="sr-only">What I’m curious about</h2>
+        <p>What engineering leadership looks like when part of the team is agents. Agents need a job description and a quality gate. People need those too, plus the part that’s actually most of management: feelings, egos and frustrations. AI doesn’t have any of those. People do. <a class="textlink" href="/ideas/">The writing&nbsp;→</a></p>
+      </div>
+    </section>
+
+    <section class="row" id="off-the-clock" aria-labelledby="off">
+      <div class="label">Off the clock</div>
+      <div class="body">
+        <h2 id="off" class="sr-only">Off the clock</h2>
+        <p>Hockey goalie dad, which is not the same as being a goalie. I get on the ice with my son to practice. Oilers fan. Rocket, my dog, stays no more than two feet from me and sings out the car window. Coffee, black. Tikka masala if you’re asking.</p>
+        <p>In December I’m Santa at a neighborhood light show. <a class="textlink" href="/fun/the-kindness-claus/">How that happened&nbsp;→</a></p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="next">
+      <div class="label">Next</div>
+      <div class="body">
+        <h2 id="next" class="tight">Say hello.</h2>
+        <div class="actions flush"><a class="button" href="/contact/">Ways to reach me</a><a class="textlink" href="/now/">What I’m doing now&nbsp;→</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+</Base>

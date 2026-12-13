@@ -1,0 +1,53 @@
+---
+import Base from '../../layouts/Base.astro';
+import { crumbs } from '../../lib/schema.js';
+
+const schema = [crumbs([['Home', '/'], ['Colophon', '/colophon/']])];
+---
+<Base
+  schema={schema}
+  title="Colophon | David Wayne Baxter"
+  description="How davidwaynebaxter.com is built: static pages, self-hosted fonts, cookieless self-hosted analytics, and how AI is used in the writing."
+  canonical="/colophon/"
+>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="mono">Colophon</p>
+      <h1>How this site is made.</h1>
+    </div>
+
+    <section class="row first" aria-labelledby="stack">
+      <div class="label">Stack</div>
+      <div class="body">
+        <h2 id="stack" class="sr-only">Stack</h2>
+        <p>Static HTML built with Astro. No client-side framework; the only scripts are the theme toggle, the mobile menu and analytics. Self-hosted fonts: Fraunces, IBM Plex Sans and IBM Plex Mono. Every build is checked for broken links, missing metadata and contact details that shouldn’t be public, and Lighthouse budgets run in CI.</p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="analytics">
+      <div class="label">Analytics</div>
+      <div class="body">
+        <h2 id="analytics" class="sr-only">Analytics</h2>
+        <p>Self-hosted Matomo, cookieless, no cross-site tracking. It counts page views, outbound links and page speed. Nothing is sold or shared.</p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="ai">
+      <div class="label">Writing and AI</div>
+      <div class="body">
+        <h2 id="ai" class="sr-only">Writing and AI</h2>
+        <p>I’ve spent a considerable amount of time teaching an AI about my personality, history, interests, and sense of humor. The experiences and opinions are mine. AI helps with drafting; I handle the conversations personally. If it reads like a bot, I’ve still got work to do.</p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="follow">
+      <div class="label">Follow</div>
+      <div class="body">
+        <h2 id="follow" class="sr-only">Follow</h2>
+        <p>New writing, work and lab notes are in the <a class="textlink" href="/feed.xml">Atom feed</a>. Any feed reader works.</p>
+      </div>
+    </section>
+  </div>
+</main>
+</Base>

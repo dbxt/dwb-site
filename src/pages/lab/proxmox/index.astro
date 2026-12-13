@@ -6,7 +6,7 @@ import '../../../styles/tables.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Engineering Lab", "/lab/"], ["Proxmox", "/lab/proxmox/"]]),
+  crumbs([["Home", "/"], ["Lab", "/lab/"], ["Proxmox", "/lab/proxmox/"]]),
   article("/lab/proxmox/"),
 ];
 ---
@@ -17,14 +17,14 @@ const schema = [
   canonical="/lab/proxmox/"
   ogImage="/assets/og/og-engineering-lab.jpg"
   ogImageAlt="Engineering Lab: Proxmox, OPNsense, Docker and Home Assistant"
-  navCurrent="/lab/"
+  navCurrent="/ai/"
   navKind="true"
 >
 <main id="main">
     <div class="wrap">
 
       <div class="page-head">
-        <Crumbs items={[{"label": "Engineering Lab", "href": "/lab/"}, {"label": "Proxmox"}]} />
+        <Crumbs items={[{"label": "Lab", "href": "/lab/"}, {"label": "Proxmox"}]} />
         <h1>Proxmox</h1>
         <p class="lede">Proxmox VE is the hypervisor at the base of my lab. It runs on a mini PC and hosts three virtual machines: OPNsense, a Docker host, and Home Assistant OS.</p>
         <div class="note">

@@ -4,7 +4,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import { crumbs, article } from '../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Engineering Lab", "/lab/"]]),
+  crumbs([["Home", "/"], ["Lab", "/lab/"]]),
 ];
 ---
 <Base
@@ -15,8 +15,8 @@ const schema = [
   ogDescription="Proxmox networking, Home Assistant, a dedicated Docker service host, AI tooling, monitoring, Git-backed stack management and restore-tested backups."
   ogImage="/assets/og/og-engineering-lab.jpg"
   ogImageAlt="Engineering Lab: Proxmox, OPNsense, Docker and Home Assistant"
-  navCurrent="/lab/"
-  navKind="page"
+  navCurrent="/ai/"
+  navKind="true"
 >
 <main id="main">
     <div class="wrap">
@@ -45,8 +45,8 @@ const schema = [
               <div><dt>Service host</dt><dd>A dedicated Docker host for application stacks, dashboards, monitoring, organizer tools, media, photos, analytics and AI services</dd></div>
               <div><dt>Deployment model</dt><dd>Docker Compose stacks managed from Git through Komodo, with stale manual stack copies archived after reconciliation</dd></div>
               <div><dt>Observability</dt><dd>Homepage, Uptime Kuma, update checks, speed tests and small custom widgets for operational context</dd></div>
-              <div><dt>Recovery</dt><dd>Backrest and Restic cover the application state; a Vaultwarden restore drill verified files, database integrity and representative table counts</dd></div>
-              <div><dt>AI access</dt><dd>Hermes and OpenClaw agents reachable over Telegram, with supporting model routing and workflow services on the lab platform</dd></div>
+              <div><dt>Recovery</dt><dd>Backrest and Restic cover the application state; a restore drill of a real application verified files, database integrity and representative table counts</dd></div>
+              <div><dt>AI access</dt><dd>Self-hosted agents I can message from my phone, with supporting model routing and workflow services on the lab platform</dd></div>
             </dl>
           </div>
         </div>
@@ -71,10 +71,10 @@ const schema = [
         <div class="label">What runs where</div>
         <div class="body">
           <h2 id="runs">The lab is now split by responsibility.</h2>
-          <p><b><a href="/lab/proxmox/opnsense/">OPNsense</a>.</b> The firewall and router, running OPNsense 26.7 in a virtual machine with 4 virtual CPUs and 2 GiB of memory. It sits between the two Ethernet ports. Its page has step-by-step guides for static IP mappings, a WireGuard VPN, Unbound ad blocking, and a Caddy reverse proxy.</p>
+          <p><b><a href="/lab/proxmox/opnsense/">OPNsense</a>.</b> The firewall and router, running OPNsense in a virtual machine with 4 virtual CPUs and 2 GiB of memory. It sits between the two Ethernet ports. Its page has step-by-step guides for static IP mappings, a WireGuard VPN, Unbound ad blocking, and a Caddy reverse proxy.</p>
           <p><b>Dedicated service host.</b> The application platform now runs on a dedicated Docker host with Compose stacks grouped by purpose: infrastructure, organizer tools, analytics, AI tooling, backups, media and photos. Stack definitions are reconciled into Git and deployed through Komodo. The dashboard is also the subject of a <a href="/ai/homepage/">case study on configuring it with AI</a>.</p>
-          <p><b><a href="/lab/service-host-migration/">Service host migration</a>.</b> The migration moved the active self-hosted platform off the constrained Docker VM, retired a stale duplicate analytics stack, reconciled live definitions into Git and proved recovery with a Vaultwarden restore drill.</p>
-          <p><b><a href="/lab/proxmox/home-assistant/">Home Assistant OS</a>.</b> Home Assistant OS 13.1 in a virtual machine with 2 virtual CPUs and 4 GiB of memory. It needs UEFI firmware, so its virtual machine is built a little differently from the other two, and one USB device on the host is passed through to it.</p>
+          <p><b><a href="/lab/service-host-migration/">Service host migration</a>.</b> The migration moved the active self-hosted platform off the constrained Docker VM, retired a stale duplicate analytics stack, reconciled live definitions into Git and proved recovery with a restore drill.</p>
+          <p><b><a href="/lab/proxmox/home-assistant/">Home Assistant OS</a>.</b> Home Assistant OS in a virtual machine with 2 virtual CPUs and 4 GiB of memory. It needs UEFI firmware, so its virtual machine is built a little differently from the other two, and one USB device on the host is passed through to it.</p>
         </div>
       </section>
 
@@ -82,7 +82,7 @@ const schema = [
         <div class="label">Second mini PC</div>
         <div class="body">
           <h2 id="agents">A dedicated machine for agents.</h2>
-          <p>A dedicated machine hosts my AI agents and supporting services, including model routing, workflow automation, agent memory and web UI tooling. Hermes and OpenClaw are connected to Telegram, so I can message them and receive updates from my phone while keeping the operational pieces on infrastructure I control.</p>
+          <p>A dedicated machine hosts my AI agents and supporting services, including model routing, workflow automation, agent memory and web UI tooling. The agents are connected to a chat app, so I can message them and receive updates from my phone while keeping the operational pieces on infrastructure I control.</p>
         </div>
       </section>
 

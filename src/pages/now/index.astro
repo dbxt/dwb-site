@@ -1,91 +1,77 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { crumbs, article } from '../../lib/schema.js';
+import { crumbs } from '../../lib/schema.js';
+
+// Update monthly. tools/check-dist.py warns when this date is more than 45 days old.
+const UPDATED = '2026-12-12';
+const UPDATED_LABEL = 'December 2026';
 
 const schema = [
-  crumbs([["Home", "/"], ["Now", "/now/"]]),
+  crumbs([['Home', '/'], ['Now', '/now/']]),
   {
-    "@type": "WebPage",
-    "url": "https://davidwaynebaxter.com/now/",
-    "name": "Now | David Wayne Baxter",
-    "description": "What David Wayne Baxter is doing right now.",
-    "dateModified": "2026-11-28"
+    '@type': 'WebPage',
+    url: 'https://davidwaynebaxter.com/now/',
+    name: 'Now | David Wayne Baxter',
+    description: 'What David Wayne Baxter is doing this month.',
+    dateModified: UPDATED,
+    author: { '@id': 'https://davidwaynebaxter.com/#person' },
   },
 ];
 ---
 <Base
   schema={schema}
   title="Now | David Wayne Baxter"
-  description="What David Wayne Baxter is doing right now: active projects and current focus areas. Updated November 2026."
+  description={`What David Wayne Baxter is building, learning and doing this month. Updated ${UPDATED_LABEL}.`}
   canonical="/now/"
+  ogImage="/assets/og/og-now.jpg"
+  ogImageAlt="What David Wayne Baxter is doing this month"
+  navCurrent="/now/"
 >
 <main id="main">
-    <div class="wrap">
-
-      <div class="page-head">
-        <p class="mono">Now</p>
-        <h1>What I&rsquo;m doing right now.</h1>
-        <p class="lede">A snapshot of where my focus is. Updated November 2026, from Los Angeles.</p>
-      </div>
-
-      <section class="row first" aria-labelledby="work-now">
-        <div class="label">Work</div>
-        <div class="body">
-          <h2 id="work-now">Building and exploring.</h2>
-          <p>After three and a half years leading platform engineering teams at Fanatics Betting and Gaming, I am focused on what comes next: agentic workflows, organizational design for human + AI teams, and what engineering leadership looks like when the team includes both people and agents.</p>
-          <p>I am always open to interesting conversations. <a class="textlink" href="/contact/">Reach out</a>.</p>
-        </div>
-      </section>
-
-      <section class="row" aria-labelledby="building-now">
-        <div class="label">Building</div>
-        <div class="body">
-          <h2 id="building-now">Active projects.</h2>
-          <div class="principle">
-            <h3>AI-augmented engineering workflows</h3>
-            <p>Extending the work I started at Fanatics: agents that do defined jobs inside an engineering organization. Currently focused on agentic software development, autonomous operations, and what it looks like to design a team for human + AI collaboration.</p>
-          </div>
-          <div class="principle">
-            <h3>TechDrift</h3>
-            <p>A trend-discovery product I designed, shipped, and now run with AI agents. Three live brands, one shared engine, built after Fanatics. <a class="textlink" href="/ai/techdrift/">See the case study&nbsp;→</a></p>
-          </div>
-          <div class="principle">
-            <h3>Self-hosted infrastructure</h3>
-            <p>Running a home lab on Proxmox: networking, containers, observability, Home Assistant, and a deliberate move away from cloud-managed services toward infrastructure I own and understand. <a class="textlink" href="/lab/">See the lab&nbsp;→</a></p>
-          </div>
-          <div class="principle">
-            <h3>This site</h3>
-            <p>Writing more, building out the Ideas section, and treating davidwaynebaxter.com as a live artifact of how I think, not just a résumé placeholder.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="row" aria-labelledby="reading-now">
-        <div class="label">Exploring</div>
-        <div class="body">
-          <h2 id="reading-now">Current focus areas.</h2>
-          <ul class="plain">
-            <li>Organizational design for human + AI teams</li>
-            <li>Agentic software development</li>
-            <li>Developer experience and engineering operating systems</li>
-            <li>Self-hosted and private infrastructure</li>
-            <li>AI-assisted engineering management</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="row" aria-labelledby="outside-now">
-        <div class="label">Outside work</div>
-        <div class="body">
-          <h2 id="outside-now">The rest of it.</h2>
-          <p>Getting on the ice with my son. Oilers games. Rocket at the dog park. Building Bruce's first gaming PC for Christmas.</p>
-        </div>
-      </section>
-
-      <p class="mono muted" style="margin-top: 3rem; font-size: 0.85rem;">
-        This is a <a class="textlink" href="https://nownownow.com/about" rel="noopener" target="_blank">/now page</a>. Updated November 2026.
-      </p>
-
+  <div class="wrap">
+    <div class="page-head">
+      <p class="mono">Now · Updated <time datetime={UPDATED}>{UPDATED_LABEL}</time></p>
+      <h1>What I’m doing this month.</h1>
+      <p class="lede">A snapshot, updated monthly. If it’s more than six weeks old, nudge me.</p>
     </div>
-  </main>
+
+    <section class="row first" aria-labelledby="building">
+      <div class="label">Building</div>
+      <div class="body">
+        <h2 id="building" class="sr-only">Building</h2>
+        <p>TechDrift, which surfaces trending tech topics with the evidence behind them. Members can follow topics and get a daily brief. I run it with AI agents and still read every change they ship. <a class="textlink" href="/ai/techdrift/">The case study&nbsp;→</a></p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="learning">
+      <div class="label">Learning</div>
+      <div class="body">
+        <h2 id="learning" class="sr-only">Learning</h2>
+        <p>How to give an agent a job description it can’t misread. Progress is uneven.</p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="lab">
+      <div class="label">In the lab</div>
+      <div class="body">
+        <h2 id="lab" class="sr-only">In the lab</h2>
+        <p>The service host migration is done and the restore drill passed. <a class="textlink" href="/lab/service-host-migration/">How that went&nbsp;→</a></p>
+      </div>
+    </section>
+
+    <section class="row" aria-labelledby="off">
+      <div class="label">Off the clock</div>
+      <div class="body">
+        <h2 id="off" class="sr-only">Off the clock</h2>
+        <p>Getting on the ice with my son. Oilers games. Rocket at the dog park, no more than two feet from me at all times. Building my son’s first gaming PC for Christmas.</p>
+      </div>
+    </section>
+
+    <p class="mono muted note-now">This is a <a href="https://nownownow.com/about" rel="noopener" target="_blank">/now page<span class="sr-only"> (opens in a new tab)</span></a>. Older snapshots aren’t kept; the <a href="/feed.xml">feed</a> has everything else.</p>
+  </div>
+</main>
 </Base>
+
+<style>
+.note-now { margin-top: 3rem; }
+</style>
