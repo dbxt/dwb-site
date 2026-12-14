@@ -6,7 +6,7 @@ import '../../../styles/essay.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Ideas", "/ideas/"], ["AI and engineering leadership", "/ideas/ai-and-engineering-leadership/"]]),
+  crumbs([["Home", "/"], ["Writing", "/ideas/"], ["AI and engineering leadership", "/ideas/ai-and-engineering-leadership/"]]),
   article("/ideas/ai-and-engineering-leadership/"),
 ];
 ---
@@ -25,15 +25,11 @@ const schema = [
     <div class="wrap">
 
       <div class="article-head">
-        <Crumbs items={[{"label": "Ideas", "href": "/ideas/"}, {"label": "AI and engineering leadership"}]} />
+        <Crumbs items={[{"label": "Writing", "href": "/ideas/"}, {"label": "AI and engineering leadership"}]} />
         <h1>AI doesn’t replace engineering management. It changes what managers manage.</h1>
         <p class="lede">I have built four AI systems alongside TechDrift. In every one, the hard part was not the model. It was the management.</p>
         <p class="byline">By David Wayne Baxter · <time datetime="2026-09-21">September 21, 2026</time> · 4 min read</p>
       </div>
-
-      <figure class="banner">
-        <img src="/assets/ideas-ai-leadership-hero.webp" srcset="/assets/ideas-ai-leadership-hero-480.webp 480w, /assets/ideas-ai-leadership-hero-720.webp 720w, /assets/ideas-ai-leadership-hero.webp 1024w" sizes="(min-width: 72rem) 1000px, 100vw" width="1024" height="512" fetchpriority="high" alt="Close-up of a dark circuit board with a large chip and labeled components" />
-      </figure>
 
     <article class="essay">
       <p>The popular question is whether AI will replace engineering managers. I think it is the wrong question, and the answer shows up quickly once you try to run agents as a working system instead of a chat window.</p>
@@ -69,12 +65,8 @@ const schema = [
       </div>
       <div class="habit">
         <h3>Decide who can see what.</h3>
-        <p>The version of Sprint Ledger I used at Fanatics held evaluations of staff, so it was visible only to me and senior leadership. It was guidance only: weekly standups reviewed the work, and monthly growth plan reviews adjusted plans where needed. Once agents read the data a manager holds, who can see the output becomes a management decision too.</p>
+        <p>The version of Sprint Ledger I used at work held evaluations of staff, so it was visible only to me and senior leadership. It was guidance only: weekly standups reviewed the work, and monthly growth plan reviews adjusted plans where needed. Once agents read the data a manager holds, who can see the output becomes a management decision too.</p>
       </div>
-
-      <figure>
-        <img src="/assets/ideas-ai-leadership-plans.webp" srcset="/assets/ideas-ai-leadership-plans-480.webp 480w, /assets/ideas-ai-leadership-plans-720.webp 720w, /assets/ideas-ai-leadership-plans.webp 960w" sizes="(min-width: 46rem) 42rem, 100vw" width="960" height="640" loading="lazy" alt="Hands on a laptop keyboard beside architectural plans" />
-      </figure>
 
       <h2 id="changes">The manager’s job moves into the system.</h2>
       <p>If agents do defined jobs, the work that is left for a manager is the work these projects kept returning to: defining roles and standards, choosing where human judgment stays, keeping the system visible, and deciding what a person should look at next.</p>

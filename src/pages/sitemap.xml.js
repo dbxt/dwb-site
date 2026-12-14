@@ -6,7 +6,7 @@ const META = {
   '/': ['weekly', '1.0'], '/experience/': ['monthly', '0.8'], '/ai/': ['monthly', '0.8'],
   '/ai/techdrift/': ['monthly', '0.7'], '/ai/homepage/': ['monthly', '0.7'], '/ai/bug-manager/': ['monthly', '0.7'],
   '/ai/drop-shipping-automation/': ['monthly', '0.7'], '/ai/em-dashboard/': ['monthly', '0.7'],
-  '/now/': ['monthly', '0.6'], '/contact/': ['monthly', '0.6'], '/connect/': ['monthly', '0.6'],
+  '/about/': ['monthly', '0.8'], '/now/': ['monthly', '0.6'], '/contact/': ['monthly', '0.6'], '/colophon/': ['yearly', '0.3'],
   '/lab/': ['monthly', '0.6'], '/lab/service-host-migration/': ['monthly', '0.5'], '/lab/proxmox/': ['monthly', '0.5'],
   '/lab/proxmox/opnsense/': ['monthly', '0.4'], '/lab/proxmox/docker-host/': ['monthly', '0.4'],
   '/lab/proxmox/home-assistant/': ['monthly', '0.4'], '/experience/content-delivery-service/': ['monthly', '0.6'],

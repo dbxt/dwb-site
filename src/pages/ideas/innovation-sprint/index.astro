@@ -5,7 +5,7 @@ import '../../../styles/essay.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Ideas", "/ideas/"], ["Innovation sprint", "/ideas/innovation-sprint/"]]),
+  crumbs([["Home", "/"], ["Writing", "/ideas/"], ["Innovation sprint", "/ideas/innovation-sprint/"]]),
   article("/ideas/innovation-sprint/"),
 ];
 ---
@@ -25,22 +25,22 @@ const schema = [
     <div class="wrap">
 
       <div class="article-head">
-        <Crumbs items={[{"label": "Ideas", "href": "/ideas/"}, {"label": "Innovation sprint"}]} />
+        <Crumbs items={[{"label": "Writing", "href": "/ideas/"}, {"label": "Innovation sprint"}]} />
         <h1>The quarterly innovation sprint: what you&rsquo;re leaving on the table</h1>
         <p class="lede">Most companies treat innovation sprints as a reward. The best ones treat them as a system. There&rsquo;s a significant difference in what comes out.</p>
         <p class="byline">By David Wayne Baxter &middot; <time datetime="2026-10-03">October 3, 2026</time> &middot; 7 min read</p>
       </div>
 
     <article class="essay">
-      <p>Every quarter at Rosetta Stone, the entire engineering organization flew in.</p>
+      <p>Every quarter at one company I worked for, the entire engineering organization flew in.</p>
       <p>As a fully remote company, getting engineers in the same room was rare and deliberately timed. At the end of each quarter, as that cycle&rsquo;s software moved into testing and validation, the team gathered at a hotel conference room for quarterly planning. Product owners were there to break down features for the next cycle. Engineers were there to help define and estimate the work ahead.</p>
       <p>And for two weeks, they were there to build whatever they wanted.</p>
-      <p>Rosetta Stone called it an innovation sprint. Engineers paired with people outside their normal teams, worked on projects unrelated to their daily responsibilities, and built software they&rsquo;d been wanting to build. The quarterly planning calendar created a natural seam: product was deep in vetting the next cycle, delivery was in validation, and the machines were largely running themselves. The sprint filled that seam.</p>
+      <p>The company called it an innovation sprint. Engineers paired with people outside their normal teams, worked on projects unrelated to their daily responsibilities, and built software they&rsquo;d been wanting to build. The quarterly planning calendar created a natural seam: product was deep in vetting the next cycle, delivery was in validation, and the machines were largely running themselves. The sprint filled that seam.</p>
       <p>Some of what got built shipped. Some didn&rsquo;t. All of it mattered.</p>
 
       <ol class="log">
         <li><span class="k">2 weeks</span><span>Each quarter, at the seam between planning and delivery.</span></li>
-        <li><span class="k">1 week</span><span>The Fanatics trial, and the only round leadership approved.</span></li>
+        <li><span class="k">1 week</span><span>The trial at a later company, and the only round leadership approved.</span></li>
         <li><span class="k">2 quarters</span><span>How long the return took to show up after each sprint.</span></li>
       </ol>
 
@@ -51,9 +51,9 @@ const schema = [
       <blockquote class="pull"><p>Guardrail-free time with a purpose reveals people. That alone is worth the investment.</p></blockquote>
 
       <h2 id="timing">Why the timing mattered.</h2>
-      <p>The Rosetta Stone model worked partly because of <em>when</em> it happened. The sprint wasn&rsquo;t stolen from active delivery. It sat in the genuine transition between quarters: the weeks where the work is mostly validation and transition, not building. Product used the time to sharpen the next cycle. Engineering used it to explore.</p>
+      <p>That model worked partly because of <em>when</em> it happened. The sprint wasn&rsquo;t stolen from active delivery. It sat in the genuine transition between quarters: the weeks where the work is mostly validation and transition, not building. Product used the time to sharpen the next cycle. Engineering used it to explore.</p>
       <p>That&rsquo;s a different ask than &ldquo;stop shipping for two weeks.&rdquo; The sprint wasn&rsquo;t a pause; it was a fill. The delivery machine kept running. The engineers just weren&rsquo;t the ones running it at that moment.</p>
-      <p>This is worth noting to any leader who instinctively recoils at the idea: the question is not whether you can afford two weeks away from the roadmap. It&rsquo;s whether you&rsquo;ve structured your quarters so that two weeks at the seam are genuinely low-cost. Rosetta Stone had. The sprint was a symptom of good quarterly planning, not a risk to it.</p>
+      <p>This is worth noting to any leader who instinctively recoils at the idea: the question is not whether you can afford two weeks away from the roadmap. It&rsquo;s whether you&rsquo;ve structured your quarters so that two weeks at the seam are genuinely low-cost. That company had. The sprint was a symptom of good quarterly planning, not a risk to it.</p>
 
       <h2 id="guardrails">Guardrails are the biggest mistake.</h2>
       <p>Engineers were explicitly encouraged to work outside their product area. The goal was cross-pollination, not incremental roadmap progress. Spending all day every day on a product gives you a particular kind of insight: you see usability problems, missing features, and rough edges that never make the backlog. Innovation sprints give engineers the room to do something about it.</p>
@@ -61,9 +61,9 @@ const schema = [
 
       <blockquote class="pull"><p>The reward is genuine freedom. If engineers are building what they&rsquo;d have built anyway, it isn&rsquo;t a reward.</p></blockquote>
 
-      <h2 id="fanatics">One week at Fanatics.</h2>
-      <p>Rosetta Stone had innovation sprints built into their culture before I arrived. They continued until the company was disbanded.</p>
-      <p>At Fanatics, a group of principal engineers and engineering managers, myself included, lobbied for something similar. We didn&rsquo;t get two weeks. We got one.</p>
+      <h2 id="one-week">One week, somewhere else.</h2>
+      <p>That first company had innovation sprints built into its culture before I arrived. They continued until the company was acquired and the whole team was let go.</p>
+      <p>At a later company, a group of principal engineers and engineering managers, myself included, lobbied for something similar. We didn&rsquo;t get two weeks. We got one.</p>
       <p>The demos at the end of that week were mind-blowing.</p>
       <p>This was before AI became a standard part of development. Engineers were working with conventional tools and conventional timelines, and still produced things that stopped the room. We immediately asked for a second round. Leadership declined. They saw the time as ground they could use to close the gap with competitors.</p>
       <p>I understand the logic. Some markets genuinely punish deceleration. But here&rsquo;s what I keep thinking about now: with AI compressing development timelines the way it has, what would that same team produce in a week today? The engineering talent is still there. The tools are an order of magnitude faster. The ceiling on what a focused, motivated team could build in five days is genuinely hard to imagine.</p>
@@ -72,7 +72,7 @@ const schema = [
       <p>The fear is that while your engineers are building passion projects, your competitors are shipping. That fear is not irrational.</p>
       <p>But it conflates two different kinds of output. The sprint doesn&rsquo;t produce roadmap velocity. It produces something harder to measure and more durable: engineers who are energized, connected to colleagues they don&rsquo;t normally work with, and reminded that they&rsquo;re builders, not just ticket-closers.</p>
       <p>Those engineers take fewer recruiter calls. They bring better ideas into planning meetings. They become the people who solve problems sideways because they&rsquo;ve spent time thinking sideways. The return on the sprint shows up across the following two quarters, distributed across a hundred small moments that never make it into a retrospective.</p>
-      <p>Rosetta Stone understood this. The sprint wasn&rsquo;t a reward for good behavior. It was a structural investment in the kind of engineering culture that makes good behavior the norm.</p>
+      <p>That first company understood this. The sprint wasn&rsquo;t a reward for good behavior. It was a structural investment in the kind of engineering culture that makes good behavior the norm.</p>
 
       <h2 id="what-it-takes">What it takes.</h2>
       <p>Not every organization will do this. It requires quarterly planning disciplined enough to create a real seam, product leadership willing to use that seam for deep work rather than rushing the next cycle, and executive trust that engineers left to build what they want will build things worth having.</p>

@@ -6,7 +6,7 @@ import '../../../styles/essay.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Ideas", "/ideas/"], ["What keeps engineers", "/ideas/what-keeps-engineers/"]]),
+  crumbs([["Home", "/"], ["Writing", "/ideas/"], ["What keeps engineers", "/ideas/what-keeps-engineers/"]]),
   article("/ideas/what-keeps-engineers/"),
 ];
 ---
@@ -25,15 +25,11 @@ const schema = [
     <div class="wrap">
 
       <div class="article-head">
-        <Crumbs items={[{"label": "Ideas", "href": "/ideas/"}, {"label": "What keeps engineers"}]} />
+        <Crumbs items={[{"label": "Writing", "href": "/ideas/"}, {"label": "What keeps engineers"}]} />
         <h1>Six promotions, one departure: what keeps engineers on a team</h1>
         <p class="lede">Most engineers change jobs to get promoted. Here is how I hire, pair and advocate for people so they can grow without leaving.</p>
         <p class="byline">By David Wayne Baxter · <time datetime="2026-09-25">September 25, 2026</time> · 6 min read</p>
       </div>
-
-      <figure class="banner">
-        <img src="/assets/ideas-retention-hero.webp" srcset="/assets/ideas-retention-hero-480.webp 480w, /assets/ideas-retention-hero-720.webp 720w, /assets/ideas-retention-hero.webp 1024w" sizes="(min-width: 72rem) 1000px, 100vw" width="1024" height="512" fetchpriority="high" alt="Two mango stems growing side by side from one seed in a clay pot" />
-      </figure>
 
     <article class="essay">
       <p>Over three and a half years, I managed about 25 people across three teams. I inherited one of those teams. I built the other two almost from scratch: one started with a single transfer, the other with two transfers and an acqui-hire. Both grew to eight engineers.</p>
@@ -93,7 +89,7 @@ const schema = [
       <p>Sometimes there’s no budget for promotions. When that happens, we keep adding to the document anyway, and I make it clear that as soon as budget and opportunity come back, we’ll be ready. My goal is to keep hope alive. If the promotion window stays closed too long, the company has bigger problems than losing one engineer.</p>
 
       <h2 id="contrast">What happens when you skip this.</h2>
-      <p>At a previous organization, which I won’t name, I watched a hiring manager hire almost entirely for technical ability and seemingly ignore soft skills. His team ran mechanically. There was little to no camaraderie, and they often disagreed in public. Working with them from the outside was painful, partly because of their people skills, and partly because the turnover made it hard to know who to go to for what.</p>
+      <p>At a previous organization, which I won’t name, I watched a hiring manager hire almost entirely for technical ability and seemingly ignore soft skills. That team shipped, but it didn’t hold together: little camaraderie, and disagreements in public.</p>
 
       <h2 id="departure">The one who left.</h2>
       <p>The one engineer who left my team did so to pursue his passion for geospatial engineering. There wasn’t much I could offer to compete with that. We still keep in touch on LinkedIn and check in from time to time.</p>

@@ -6,7 +6,7 @@ const sources = import.meta.glob('/src/pages/**/index.astro', { query: '?raw', i
 
 export const SITE = 'https://davidwaynebaxter.com';
 
-const SECTIONS = { ideas: 'Ideas', ai: 'AI Work', lab: 'Engineering Lab', fun: 'Fun' };
+const SECTIONS = { ideas: 'Writing', ai: 'Work', lab: 'Lab', fun: 'Fun' };
 
 /** Every indexable page: { file, path ("/ai/"), source }. 404.astro is not an index.astro, so it is never listed. */
 export const pages = Object.entries(sources).map(([file, source]) => {
@@ -17,7 +17,7 @@ export const pages = Object.entries(sources).map(([file, source]) => {
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const decode = (s) => s.replace(/&rsquo;|&#8217;/g, '\u2019').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
-/** The newest Article/TechArticle pages in Ideas, AI Work, Engineering Lab and Fun (from articles.js). */
+/** The newest Article/TechArticle pages in Writing (/ideas/), Work (/ai/), Lab and Fun (from articles.js). */
 export function latest(count = 3) {
   return Object.entries(articles)
     .map(([url, a]) => ({ url, section: SECTIONS[url.split('/')[1]], a }))

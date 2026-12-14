@@ -70,3 +70,20 @@ blockquote.pull cite { font-style: normal; color: var(--ink); font-weight: 400; 
 .body ul.plain { margin: 0 0 1.25rem; padding-left: 1.2rem; }
 .body ul.plain li { margin-bottom: 0.5rem; }
 .essay figure.portrait { max-width: 20rem; }
+
+/* Ruled list rows: a mono meta column and a body. Used for "start here", latest, work and writing lists. */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { padding-block: 1.35rem; border-top: 1px solid var(--rule); }
+.rows > li:first-child { border-top: 0; padding-top: 0; }
+.rows h3 { margin: 0 0 0.4rem; }
+.rows h3 a { text-decoration: none; }
+.rows h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+.rows p { margin: 0; color: var(--muted); }
+.rows .meta { display: block; margin-bottom: 0.35rem; font: 400 0.8125rem/1.6 var(--mono); color: var(--muted); }
+@media (min-width: 52rem) {
+  .rows.two > li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .rows.two .meta { margin: 0.3rem 0 0; }
+  .rows .thumb { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 1.75rem; align-items: start; }
+}
+.rows .thumb img { width: 100%; height: auto; border: 1px solid var(--rule); margin-top: 0.75rem; }
+@media (min-width: 52rem) { .rows .thumb img { margin-top: 0; } }

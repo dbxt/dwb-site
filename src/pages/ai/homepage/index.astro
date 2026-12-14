@@ -5,13 +5,13 @@ import '../../../styles/casestudy.css';
 import { crumbs, article } from '../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["AI Work", "/ai/"], ["Homepage Dashboard", "/ai/homepage/"]]),
+  crumbs([["Home", "/"], ["Work", "/ai/"], ["Homepage Dashboard", "/ai/homepage/"]]),
   article("/ai/homepage/"),
 ];
 ---
 <Base
   schema={schema}
-  title="Homepage Dashboard | AI Work | David Wayne Baxter"
+  title="Homepage Dashboard | Work | David Wayne Baxter"
   description="Case study of a private lab dashboard configured with AI: live cards for every service, synced bookmarks, and a job that refreshes it every 15 minutes."
   canonical="/ai/homepage/"
   ogImage="/assets/og/og-homepage.jpg"
@@ -23,7 +23,7 @@ const schema = [
     <div class="wrap">
 
       <div class="page-head">
-        <Crumbs items={[{"label": "AI Work", "href": "/ai/"}, {"label": "Homepage Dashboard"}]} />
+        <Crumbs items={[{"label": "Work", "href": "/ai/"}, {"label": "Homepage Dashboard"}]} />
         <h1>Homepage: a private dashboard configured with AI.</h1>
         <p class="lede">Homepage is the front door to my lab: one page that shows the live state of every service I run and holds my bookmarks. I used AI heavily to configure its rich cards, my bookmarks are managed in Karakeep and synced to the bottom of the page, and a scheduled job keeps everything current every 15 minutes.</p>
         <div class="actions">
@@ -133,7 +133,7 @@ const schema = [
         <div class="body">
           <h2 id="see" class="tight">See the rest of the lab.</h2>
           <div class="actions">
-            <a class="button" href="/lab/">Explore the Engineering Lab&nbsp;→</a>
+            <a class="button" href="/lab/">Explore the lab&nbsp;→</a>
             <a class="textlink" href="https://www.linkedin.com/in/davidwbaxter/" rel="me noopener" target="_blank">Discuss it on LinkedIn&nbsp;↗<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="textlink" href="/ai/">All AI work&nbsp;→</a>
           </div>

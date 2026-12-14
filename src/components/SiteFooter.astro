@@ -1,14 +1,22 @@
 ---
-interface Props {
-  /** The Connect page adds itself to the footer links. */
-  connect?: boolean;
-}
-const { connect = false } = Astro.props;
+const ext = [
+  ['https://www.linkedin.com/in/davidwbaxter/', 'LinkedIn'],
+  ['https://github.com/dbxt', 'GitHub'],
+  ['https://bsky.app/profile/davidwaynebaxter.com', 'Bluesky'],
+  ['https://x.com/davidwaynebax', 'X'],
+];
 ---
 <footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 David Wayne Baxter · Los Angeles, California</span>
-    <span><a href="/">Home</a> · <a href="/experience/">Experience</a> · <a href="/ai/">AI Work</a> · <a href="/lab/">Engineering Lab</a> · <a href="/ideas/">Ideas</a> · <a href="/fun/">Fun</a> · <a href="/now/">Now</a> · <a href="/contact/">Contact</a> · {connect && <Fragment><a href="/connect/" aria-current="page">Connect</a> · </Fragment>}<a href="https://www.linkedin.com/in/davidwbaxter/" rel="me noopener" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/dbxt" rel="me noopener" target="_blank">GitHub<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://dev.to/davidwaynebax" rel="me noopener" target="_blank">Dev.to<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://bsky.app/profile/davidwaynebaxter.com" rel="me noopener" target="_blank">Bluesky<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://x.com/davidwaynebax" rel="me noopener" target="_blank">X<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://about.me/dbaxter" rel="me noopener" target="_blank">About.me<span class="sr-only"> (opens in a new tab)</span></a></span>
+    <span>David Wayne Baxter · Los Angeles</span>
+    <nav aria-label="Footer">
+      <a href="/experience/">Experience</a>
+      <a href="/lab/">Lab</a>
+      <a href="/fun/">Fun</a>
+      <a href="/feed.xml">Feed</a>
+      {ext.map(([href, label]) => <a href={href} rel="me noopener" target="_blank">{label}<span class="sr-only"> (opens in a new tab)</span></a>)}
+      <a href="/colophon/">Colophon</a>
+    </nav>
   </div>
 </footer>
 
@@ -23,7 +31,9 @@ const { connect = false } = Astro.props;
   font: 400 0.8125rem/1.6 var(--mono);
   color: var(--muted);
 }
-.site-footer a { text-decoration: none; border-bottom: 1px solid var(--rule); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+/* 24px minimum target height (WCAG 2.2 target size) */
+.site-footer a { display: inline-block; min-height: 24px; padding-block: 2px; text-decoration: none; border-bottom: 1px solid var(--rule); }
 .site-footer a:hover { border-bottom-color: var(--accent); }
 @media print {
   .site-footer { display: none; }

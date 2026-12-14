@@ -6,7 +6,7 @@ import '../../../../styles/tables.css';
 import { crumbs, article } from '../../../../lib/schema.js';
 
 const schema = [
-  crumbs([["Home", "/"], ["Engineering Lab", "/lab/"], ["Proxmox", "/lab/proxmox/"], ["Home Assistant OS", "/lab/proxmox/home-assistant/"]]),
+  crumbs([["Home", "/"], ["Lab", "/lab/"], ["Proxmox", "/lab/proxmox/"], ["Home Assistant OS", "/lab/proxmox/home-assistant/"]]),
   article("/lab/proxmox/home-assistant/"),
 ];
 ---
@@ -17,14 +17,14 @@ const schema = [
   canonical="/lab/proxmox/home-assistant/"
   ogImage="/assets/og/og-engineering-lab.jpg"
   ogImageAlt="Engineering Lab: Proxmox, OPNsense, Docker and Home Assistant"
-  navCurrent="/lab/"
+  navCurrent="/ai/"
   navKind="true"
 >
 <main id="main">
     <div class="wrap">
 
       <div class="page-head">
-        <Crumbs items={[{"label": "Engineering Lab", "href": "/lab/"}, {"label": "Proxmox", "href": "/lab/proxmox/"}, {"label": "Home Assistant OS"}]} />
+        <Crumbs items={[{"label": "Lab", "href": "/lab/"}, {"label": "Proxmox", "href": "/lab/proxmox/"}, {"label": "Home Assistant OS"}]} />
         <h1>Home Assistant OS</h1>
         <p class="lede">Home Assistant OS is the appliance-style operating system for Home Assistant, an open-source home automation platform. In my lab it runs as a virtual machine on Proxmox.</p>
         <div class="note">
