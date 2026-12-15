@@ -48,6 +48,7 @@ jobs:
           path: dist
           include-hidden-files: true   # .htaccess files are hidden, and the FTPS host needs them
           if-no-files-found: error
+          retention-days: 1   # only consumed by later jobs in this run
 
   pages:
     needs: build
@@ -79,7 +80,15 @@ jobs:
       - uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12
         with:
           configPath: ./tools/lighthouserc-preview.json
-          uploadArtifacts: true
+          uploadArtifacts: false   # uploaded below instead, so retention can be set
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lighthouse-results
+          path: .lighthouseci
+          include-hidden-files: true   # .lighthouseci is a dot-directory
+          if-no-files-found: ignore
+          retention-days: 1
 
   ftps:
     if: github.ref_name == 'main'
